@@ -59,6 +59,7 @@ section .sub{color:var(--mute);margin:0 0 18px}
 .qty output{width:30px;text-align:center;font-weight:600}
 .qty.on{border-color:var(--acc)}
 .add{height:44px;border:0;border-radius:12px;background:var(--acc);color:#fff;font-weight:600;font-size:15px;padding:0 16px;cursor:pointer}
+.ops{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,130px),1fr));gap:8px;margin:0 0 12px}.op{display:grid;gap:4px;font-size:13px;font-weight:600;color:var(--mute)}.op.wide{grid-column:1/-1}.op select,.op input{font:16px Inter,system-ui,sans-serif;padding:10px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);width:100%;min-height:44px}
 .soon{opacity:.7}.soon .tag{font-size:13px;font-weight:600;color:var(--acc)}
 form{display:grid;gap:12px;max-width:560px}
 label{font-weight:600;font-size:15px;display:grid;gap:6px}
@@ -166,7 +167,11 @@ const P = [
   {id:'clicker',g:'balcao',ativo:true,n:'Clicker 2 em 1',d:'Trilho que desliza e estala, mais um botão com clique de teclado. Tem 8,2 x 2,6 cm. Uso adulto.',p:16.90,ic:'clicker',img:'fotos/06-clicker-termo-800.jpg'},
   {id:'painel',g:'casa',ativo:true,n:'Painel vazado modular (kit com 4)',d:'Quatro placas de 11,5 cm com padrões diferentes: colmeia, círculos, ondas e voronoi. Já vêm com furos para pendurar.',p:74.90,ic:'painel',img:'fotos/07-painel-vazado-kit4-800.jpg'},
   {id:'canetas',g:'casa',ativo:true,n:'Porta-canetas vazado',d:'Sextavado de 9,5 cm de altura com recortes em losango. Organiza a mesa com um desenho leve.',p:49.90,ic:'canetas',img:'fotos/08-porta-canetas-800.jpg'},
-  {id:'esfera',g:'casa',ativo:true,n:'Esfera luminária vazada',d:'Esfera de 9 cm para usar com vela LED: projeta desenhos de luz na parede. Vela não inclusa.',p:74.90,ic:'esfera',img:'fotos/09-esfera-vazada-800.jpg'}
+  {id:'esfera',g:'casa',ativo:true,n:'Esfera luminária vazada',d:'Esfera de 9 cm para usar com vela LED: projeta desenhos de luz na parede. Vela não inclusa.',p:74.90,ic:'esfera',img:'fotos/09-esfera-vazada-800.jpg'},
+  {id:'escovas',g:'casa',ativo:true,n:'Porta-escovas com nomes',d:'De bancada, com o nome de cada pessoa da casa e lugar para o creme dental. Pode ficar na bancada ou ir para a parede com fita. Escolha o tamanho e as cores.',p:69.90,img:'fotos/10-porta-escovas-branco-800.jpg',
+   opt:{tam:[{n:'2 escovas',p:69.90},{n:'4 escovas',p:84.90},{n:'6 escovas',p:99.90}],
+        corpo:[{n:'Branco',img:'fotos/10-porta-escovas-branco-800.jpg'},{n:'Preto',img:'fotos/10-porta-escovas-preto-800.jpg'},{n:'Rainbow',img:'fotos/10-porta-escovas-rainbow-800.jpg'},{n:'Azul'},{n:'Verde oliva'}],
+        nome:[{n:'Preto'},{n:'Branco'},{n:'Azul'},{n:'Verde oliva'},{n:'Rainbow'},{n:'Muda de cor (verde/roxo)'}],nomes:true}}
 ];
 // =======================
 
@@ -182,11 +187,18 @@ const IC = {
   esfera:'<circle cx="40" cy="34" r="24" fill="none" stroke="#3d7bff" stroke-width="4"/><ellipse cx="40" cy="34" rx="10" ry="24" fill="none" stroke="#3d7bff" stroke-width="3"/><ellipse cx="40" cy="34" rx="24" ry="9" fill="none" stroke="#9fc0ff" stroke-width="3"/><path d="M28 60h24l4 10H24z" fill="#2a2f38"/>'
 };
 const brl = v => v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
-const q = {};
+const q = {}, sel = {};
+const S = x => sel[x.id] || (sel[x.id] = {tam:0,corpo:0,nome:0,nomes:''});
+const pr = x => x.opt ? x.opt.tam[S(x).tam].p : x.p;
+const lab = x => { if(!x.opt) return x.n; const s=S(x), o=x.opt;
+  return `${x.n}, ${o.tam[s.tam].n}, corpo ${o.corpo[s.corpo].n.toLowerCase()}, nomes ${o.nome[s.nome].n.toLowerCase()}${s.nomes.trim()?`: ${s.nomes.trim()}`:''}`; };
+const esc = s => String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const sl = (x,k,lbl) => `<label class="op">${lbl}<select data-op="${k}" data-id="${x.id}">${x.opt[k].map((o,i)=>`<option value="${i}">${esc(o.n)}</option>`).join('')}</select></label>`;
+const opts = x => x.opt ? `<div class="ops">${sl(x,'tam','Tamanho')}${sl(x,'corpo','Cor do corpo')}${sl(x,'nome','Cor dos nomes')}<label class="op wide">Nomes, na ordem<input data-op="nomes" data-id="${x.id}" maxlength="80" placeholder="Ex.: Ana, Bia, Caio, Duda"></label></div>` : '';
 const card = x => `<article class="card${x.ativo==='breve'?' soon':''}" id="p-${x.id}">
   <div class="thumb">${x.img?`<img src="${x.img}" alt="${x.n}" loading="lazy">${x.ilustr?'<span class="il">Imagem ilustrativa</span>':''}`:`<svg viewBox="0 0 80 80" aria-hidden="true">${IC[x.ic]||''}</svg>`}</div>
-  <div class="bd"><h3>${x.n}</h3><p>${x.d}</p>
-  ${x.ativo==='breve'?'<span class="tag">Em breve</span>':`<div class="row"><span class="price">${brl(x.p)}</span><span class="ctl" data-id="${x.id}"></span></div>`}
+  <div class="bd"><h3>${x.n}</h3><p>${x.d}</p>${opts(x)}
+  ${x.ativo==='breve'?'<span class="tag">Em breve</span>':`<div class="row"><span class="price" id="pr-${x.id}">${x.opt?'a partir de ':''}${brl(x.p)}</span><span class="ctl" data-id="${x.id}"></span></div>`}
   </div></article>`;
 for (const g of ['balcao','casa']) document.getElementById('g-'+g).innerHTML = P.filter(x=>x.g===g && x.ativo).map(card).join('');
 
@@ -198,19 +210,19 @@ function msg(){
   const nome = document.getElementById('nome').value.trim();
   const obs = document.getElementById('obs').value.trim();
   let t = 'Olá! Quero fazer uma encomenda KM 3D Solution:\n';
-  for (const x of it) t += `\n• ${q[x.id]}x ${x.n} (${brl(x.p*q[x.id])})`;
+  for (const x of it) t += `\n• ${q[x.id]}x ${lab(x)} (${brl(pr(x)*q[x.id])})`;
   t += `\n\nTotal: ${brl(total())}`;
   if (obs) t += `\nDetalhes: ${obs}`;
   if (nome) t += `\nNome: ${nome}`;
   t += '\nRetirada no balcão da farmácia.';
   return t;
 }
-const total = () => P.reduce((s,x)=>s+(q[x.id]||0)*x.p,0);
+const total = () => P.reduce((s,x)=>s+(q[x.id]||0)*pr(x),0);
 function render(){
   document.querySelectorAll('.ctl').forEach(c=>c.innerHTML=ctl(c.dataset.id));
   const it = P.filter(x=>q[x.id]);
   const n = it.reduce((s,x)=>s+q[x.id],0);
-  document.getElementById('lst').innerHTML = it.map(x=>`<li><span>${q[x.id]}× ${x.n}</span><span>${brl(x.p*q[x.id])}</span></li>`).join('');
+  document.getElementById('lst').innerHTML = it.map(x=>`<li><span>${q[x.id]}× ${esc(lab(x))}</span><span>${brl(pr(x)*q[x.id])}</span></li>`).join('');
   document.getElementById('vazio').hidden = n>0;
   document.getElementById('tot').hidden = n===0;
   document.getElementById('totv').textContent = brl(total());
@@ -229,6 +241,11 @@ document.addEventListener('click',e=>{
   render();
 });
 document.getElementById('frm').addEventListener('submit',e=>e.preventDefault());
+const onOp = e => { const el=e.target.closest('[data-op]'); if(!el) return; const x=P.find(p=>p.id===el.dataset.id), s=S(x), k=el.dataset.op;
+  s[k] = k==='nomes' ? el.value : +el.value;
+  if(k==='corpo' && x.opt.corpo[s.corpo].img){ const im=document.querySelector(`#p-${x.id} .thumb img`); if(im) im.src=x.opt.corpo[s.corpo].img; }
+  document.getElementById('pr-'+x.id).textContent = brl(pr(x)); render(); };
+document.addEventListener('change',onOp); document.addEventListener('input',onOp);
 document.getElementById('frm').addEventListener('input',render);
 const d = WHATS.slice(2); document.getElementById('numtxt').textContent = d.length>=10 && /[1-9]/.test(d) ? `(${d.slice(0,2)}) ${d.slice(2,-4)}-${d.slice(-4)}` : '';
 try{const s=JSON.parse(localStorage.getItem('km3d-pedido')||'{}');for(const k in s) if(P.some(x=>x.id===k&&x.ativo===true)) q[k]=+s[k]||0}catch(e){}
