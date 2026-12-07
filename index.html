@@ -178,7 +178,8 @@ const P = [
   {id:'escovas',g:'casa',ativo:false,n:'Porta-escovas com nomes',d:'De bancada, com o nome de cada pessoa da casa e lugar para o creme dental. Pode ficar na bancada ou ir para a parede com fita. Escolha o tamanho e as cores.',p:69.90,img:'fotos/10-porta-escovas-branco-800.jpg',
    opt:{tam:[{n:'2 escovas',p:69.90},{n:'4 escovas',p:84.90},{n:'6 escovas',p:99.90}],
         corpo:[{n:'Branco',img:'fotos/10-porta-escovas-branco-800.jpg'},{n:'Preto',img:'fotos/10-porta-escovas-preto-800.jpg'},{n:'Rainbow',img:'fotos/10-porta-escovas-rainbow-800.jpg'},{n:'Azul'},{n:'Verde oliva'}],
-        nome:[{n:'Preto'},{n:'Branco'},{n:'Azul'},{n:'Verde oliva'},{n:'Rainbow'},{n:'Muda de cor (verde/roxo)'}],nomes:true}}
+        nome:[{n:'Preto'},{n:'Branco'},{n:'Azul'},{n:'Verde oliva'},{n:'Rainbow'},{n:'Muda de cor (verde/roxo)'}],nomes:true}},
+  {id:'escovas-parede',g:'casa',ativo:'breve',n:'Porta-escovas de parede com nomes',d:'Com tampa que protege as escovas, ganchos por dentro e o nome e o bonequinho de cada pessoa da família na frente. Foto da peça já impressa.',p:0,img:'fotos/11-porta-escovas-parede-800.jpg'}
 ];
 // =======================
 
@@ -205,11 +206,11 @@ const opts = x => x.opt ? `<div class="ops">${sl(x,'tam','Tamanho')}${sl(x,'corp
 const card = x => `<article class="card${x.ativo==='breve'?' soon':''}" id="p-${x.id}">
   <div class="thumb">${x.img?`<img src="${x.img}" alt="${x.n}" loading="lazy">${x.ilustr?'<span class="il">Imagem ilustrativa</span>':''}`:`<svg viewBox="0 0 80 80" aria-hidden="true">${IC[x.ic]||''}</svg>`}</div>
   <div class="bd"><h3>${x.n}</h3><p>${x.d}</p>${opts(x)}
-  ${x.ativo==='breve'?'<span class="tag">Em breve</span>':`<div class="row"><span class="price" id="pr-${x.id}">${x.opt?'a partir de ':''}${brl(x.p)}</span><span class="ctl" data-id="${x.id}"></span></div>`}
+  ${x.ativo==='breve'?'<span class="tag">Em breve à venda</span>':`<div class="row"><span class="price" id="pr-${x.id}">${x.opt?'a partir de ':''}${brl(x.p)}</span><span class="ctl" data-id="${x.id}"></span></div>`}
   </div></article>`;
 for (const g of ['balcao','casa']) { const ls=P.filter(x=>x.g===g && x.ativo); document.getElementById('g-'+g).innerHTML = ls.map(card).join(''); document.getElementById(g).hidden = !ls.length; }
-document.getElementById('breve').hidden = P.some(x=>x.ativo);
-if(!P.some(x=>x.ativo)){ for (const s of ['nav','#pedido','.bar']) { const el=document.querySelector(s); if(el) el.hidden=true; } document.body.style.paddingBottom='0'; }
+document.getElementById('breve').hidden = P.some(x=>x.ativo===true);
+if(!P.some(x=>x.ativo===true)){ for (const s of ['nav','#pedido','.bar']) { const el=document.querySelector(s); if(el) el.hidden=true; } document.body.style.paddingBottom='0'; }
 
 const ctl = id => q[id] ? `<div class="qty on"><button type="button" data-a="-" data-id="${id}" aria-label="Diminuir">−</button><output aria-live="polite">${q[id]}</output><button type="button" data-a="+" data-id="${id}" aria-label="Aumentar">+</button></div>`
   : `<button type="button" class="add" data-a="+" data-id="${id}">Adicionar</button>`;
