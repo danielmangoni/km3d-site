@@ -175,7 +175,7 @@ const P = [
   {id:'painel',g:'casa',ativo:false,n:'Painel vazado modular (kit com 4)',d:'Quatro placas de 11,5 cm com padrões diferentes: colmeia, círculos, ondas e voronoi. Já vêm com furos para pendurar.',p:74.90,ic:'painel',img:'fotos/07-painel-vazado-kit4-800.jpg'},
   {id:'canetas',g:'casa',ativo:false,n:'Porta-canetas vazado',d:'Sextavado de 9,5 cm de altura com recortes em losango. Organiza a mesa com um desenho leve.',p:49.90,ic:'canetas',img:'fotos/08-porta-canetas-800.jpg'},
   {id:'esfera',g:'casa',ativo:false,n:'Esfera luminária vazada',d:'Esfera de 9 cm para usar com vela LED: projeta desenhos de luz na parede. Vela não inclusa.',p:74.90,ic:'esfera',img:'fotos/09-esfera-vazada-800.jpg'},
-  {id:'escovas',g:'casa',ativo:false,n:'Porta-escovas com nomes',d:'De bancada, com o nome de cada pessoa da casa e lugar para o creme dental. Pode ficar na bancada ou ir para a parede com fita. Escolha o tamanho e as cores.',p:69.90,img:'fotos/10-porta-escovas-branco-800.jpg',
+  {id:'escovas',g:'casa',ativo:'breve',n:'Porta-escovas de bancada com nomes',d:'Com o nome de cada pessoa da casa e lugar para o creme dental. Na foto, o modelo feito para a Lore e o Edi. Vai ter versões para 2, 4 ou 6 escovas, com as cores à sua escolha.',p:69.90,img:'fotos/12-porta-escovas-lore-edi-800.jpg',
    opt:{tam:[{n:'2 escovas',p:69.90},{n:'4 escovas',p:84.90},{n:'6 escovas',p:99.90}],
         corpo:[{n:'Branco',img:'fotos/10-porta-escovas-branco-800.jpg'},{n:'Preto',img:'fotos/10-porta-escovas-preto-800.jpg'},{n:'Rainbow',img:'fotos/10-porta-escovas-rainbow-800.jpg'},{n:'Azul'},{n:'Verde oliva'}],
         nome:[{n:'Preto'},{n:'Branco'},{n:'Azul'},{n:'Verde oliva'},{n:'Rainbow'},{n:'Muda de cor (verde/roxo)'}],nomes:true}},
@@ -205,7 +205,7 @@ const sl = (x,k,lbl) => `<label class="op">${lbl}<select data-op="${k}" data-id=
 const opts = x => x.opt ? `<div class="ops">${sl(x,'tam','Tamanho')}${sl(x,'corpo','Cor do corpo')}${sl(x,'nome','Cor dos nomes')}<label class="op wide">Nomes, na ordem<input data-op="nomes" data-id="${x.id}" maxlength="80" placeholder="Ex.: Ana, Bia, Caio, Duda"></label></div>` : '';
 const card = x => `<article class="card${x.ativo==='breve'?' soon':''}" id="p-${x.id}">
   <div class="thumb">${x.img?`<img src="${x.img}" alt="${x.n}" loading="lazy">${x.ilustr?'<span class="il">Imagem ilustrativa</span>':''}`:`<svg viewBox="0 0 80 80" aria-hidden="true">${IC[x.ic]||''}</svg>`}</div>
-  <div class="bd"><h3>${x.n}</h3><p>${x.d}</p>${opts(x)}
+  <div class="bd"><h3>${x.n}</h3><p>${x.d}</p>${x.ativo===true?opts(x):''}
   ${x.ativo==='breve'?'<span class="tag">Em breve à venda</span>':`<div class="row"><span class="price" id="pr-${x.id}">${x.opt?'a partir de ':''}${brl(x.p)}</span><span class="ctl" data-id="${x.id}"></span></div>`}
   </div></article>`;
 for (const g of ['balcao','casa']) { const ls=P.filter(x=>x.g===g && x.ativo); document.getElementById('g-'+g).innerHTML = ls.map(card).join(''); document.getElementById(g).hidden = !ls.length; }
