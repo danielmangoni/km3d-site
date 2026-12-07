@@ -111,7 +111,7 @@ footer p{margin:0 0 6px}
 </header>
 
 <nav aria-label="Seções"><div class="wrap">
-  <a href="#balcao">Para o dia a dia</a><a href="#casa">Casa e escritório</a><a href="#pedido">Meu pedido</a>
+  <a href="#produtos">Produtos</a><a href="#pedido">Meu pedido</a>
 </div></nav>
 
 <main>
@@ -121,16 +121,10 @@ footer p{margin:0 0 6px}
     <p><a class="send" style="display:inline-flex" href="https://wa.me/5551997784222?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20KM%203D%20Solution." target="_blank" rel="noopener">Falar no WhatsApp</a></p>
   </div></section>
 
-  <section class="band" id="balcao"><div class="wrap">
-    <h2>Para o dia a dia</h2>
-    <p class="sub">Peças pequenas e úteis, com preço de balcão.</p>
-    <div class="grid" id="g-balcao"></div>
-  </div></section>
-
-  <section class="band" id="casa" style="padding-top:0"><div class="wrap">
-    <h2>Casa e escritório</h2>
-    <p class="sub">Peças de decoração feitas sob encomenda. Pergunte pelas cores no pedido.</p>
-    <div class="grid" id="g-casa"></div>
+  <section class="band" id="produtos"><div class="wrap">
+    <h2>Produtos</h2>
+    <p class="sub">Peças úteis e de decoração, feitas sob encomenda.</p>
+    <div class="grid" id="g-todos"></div>
   </div></section>
 
   <section class="band" id="pedido" style="padding-top:0"><div class="wrap">
@@ -208,7 +202,7 @@ const card = x => `<article class="card${x.ativo==='breve'?' soon':''}" id="p-${
   <div class="bd"><h3>${x.n}</h3><p>${x.d}</p>${x.ativo===true?opts(x):''}
   ${x.ativo==='breve'?'<span class="tag">Em breve à venda</span>':`<div class="row"><span class="price" id="pr-${x.id}">${x.opt?'a partir de ':''}${brl(x.p)}</span><span class="ctl" data-id="${x.id}"></span></div>`}
   </div></article>`;
-for (const g of ['balcao','casa']) { const ls=P.filter(x=>x.g===g && x.ativo); document.getElementById('g-'+g).innerHTML = ls.map(card).join(''); document.getElementById(g).hidden = !ls.length; }
+{ const ls=P.filter(x=>x.ativo).sort((a,b)=>(b.ativo===true)-(a.ativo===true)); document.getElementById('g-todos').innerHTML = ls.map(card).join(''); document.getElementById('produtos').hidden = !ls.length; }
 document.getElementById('breve').hidden = P.some(x=>x.ativo===true);
 if(!P.some(x=>x.ativo===true)){ for (const s of ['nav','#pedido','.bar']) { const el=document.querySelector(s); if(el) el.hidden=true; } document.body.style.paddingBottom='0'; }
 
