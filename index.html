@@ -61,7 +61,9 @@ section .sub{color:var(--mute);margin:0 0 18px}
 .qty.on{border-color:var(--acc)}
 .add{height:44px;border:0;border-radius:12px;background:var(--acc);color:#fff;font-weight:600;font-size:15px;padding:0 16px;cursor:pointer}
 .ops{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,130px),1fr));gap:8px;margin:0 0 12px}.op{display:grid;gap:4px;font-size:13px;font-weight:600;color:var(--mute)}.op.wide{grid-column:1/-1}.op select,.op input{font:16px Inter,system-ui,sans-serif;padding:10px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);width:100%;min-height:44px}
-.soon .bd p{opacity:.9}.soon .tag{font-size:13px;font-weight:600;color:var(--acc)}
+.soon .bd p{opacity:.9}
+.gal{cursor:pointer;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;width:100%;height:100%;scrollbar-width:none}.gal::-webkit-scrollbar{display:none}.gal img{flex:0 0 100%;scroll-snap-align:start}
+.dots{position:absolute;left:0;right:0;bottom:10px;display:flex;justify-content:center;gap:6px;pointer-events:none}.dots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.6);box-shadow:0 0 0 1px rgba(0,0,0,.25)}.dots i.on{background:#3d7bff}.soon .tag{font-size:13px;font-weight:600;color:var(--acc)}
 form{display:grid;gap:12px;max-width:560px}
 label{font-weight:600;font-size:15px;display:grid;gap:6px}
 input,textarea,select{font:16px Inter,sans-serif;padding:12px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);width:100%}
@@ -173,7 +175,7 @@ const P = [
    opt:{tam:[{n:'2 escovas',p:69.90},{n:'4 escovas',p:84.90},{n:'6 escovas',p:99.90}],
         corpo:[{n:'Branco',img:'fotos/10-porta-escovas-branco-800.jpg'},{n:'Preto',img:'fotos/10-porta-escovas-preto-800.jpg'},{n:'Rainbow',img:'fotos/10-porta-escovas-rainbow-800.jpg'},{n:'Azul'},{n:'Verde oliva'}],
         nome:[{n:'Preto'},{n:'Branco'},{n:'Azul'},{n:'Verde oliva'},{n:'Rainbow'},{n:'Muda de cor (verde/roxo)'}],nomes:true}},
-  {id:'escovas-parede',g:'casa',ativo:'breve',n:'Porta-escovas de parede com nomes',d:'Com tampa que protege as escovas, ganchos por dentro e o nome e o bonequinho de cada pessoa da família na frente.',p:0,img:'fotos/11-porta-escovas-parede-render-800.jpg'}
+  {id:'escovas-parede',g:'casa',ativo:'breve',n:'Porta-escovas de parede com nomes',d:'Com tampa que protege as escovas, ganchos por dentro e o nome e o bonequinho de cada pessoa da família na frente.',p:0,img:'fotos/11-porta-escovas-parede-fechado-800.jpg',imgs:['fotos/11-porta-escovas-parede-fechado-800.jpg','fotos/11-porta-escovas-parede-aberto-800.jpg','fotos/11-porta-escovas-parede-render-800.jpg']}
 ];
 // =======================
 
@@ -198,7 +200,7 @@ const esc = s => String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&g
 const sl = (x,k,lbl) => `<label class="op">${lbl}<select data-op="${k}" data-id="${x.id}">${x.opt[k].map((o,i)=>`<option value="${i}">${esc(o.n)}</option>`).join('')}</select></label>`;
 const opts = x => x.opt ? `<div class="ops">${sl(x,'tam','Tamanho')}${sl(x,'corpo','Cor do corpo')}${sl(x,'nome','Cor dos nomes')}<label class="op wide">Nomes, na ordem<input data-op="nomes" data-id="${x.id}" maxlength="80" placeholder="Ex.: Ana, Bia, Caio, Duda"></label></div>` : '';
 const card = x => `<article class="card${x.ativo==='breve'?' soon':''}" id="p-${x.id}">
-  <div class="thumb">${x.img?`<img src="${x.img}" alt="${x.n}" loading="lazy">${x.ilustr?'<span class="il">Imagem ilustrativa</span>':''}`:`<svg viewBox="0 0 80 80" aria-hidden="true">${IC[x.ic]||''}</svg>`}</div>
+  <div class="thumb">${x.imgs&&x.imgs.length>1?`<div class="gal">${x.imgs.map((s,i)=>`<img src="${s}" alt="${x.n}, foto ${i+1}" loading="lazy">`).join('')}</div><div class="dots">${x.imgs.map((s,i)=>`<i${i?'':' class="on"'}></i>`).join('')}</div>`:x.img?`<img src="${x.img}" alt="${x.n}" loading="lazy">${x.ilustr?'<span class="il">Imagem ilustrativa</span>':''}`:`<svg viewBox="0 0 80 80" aria-hidden="true">${IC[x.ic]||''}</svg>`}</div>
   <div class="bd"><h3>${x.n}</h3><p>${x.d}</p>${x.ativo===true?opts(x):''}
   ${x.ativo==='breve'?'<span class="tag">Em breve à venda</span>':`<div class="row"><span class="price" id="pr-${x.id}">${x.opt?'a partir de ':''}${brl(x.p)}</span><span class="ctl" data-id="${x.id}"></span></div>`}
   </div></article>`;
@@ -249,7 +251,9 @@ const onOp = e => { const el=e.target.closest('[data-op]'); if(!el) return; cons
   s[k] = k==='nomes' ? el.value : +el.value;
   if(k==='corpo' && x.opt.corpo[s.corpo].img){ const im=document.querySelector(`#p-${x.id} .thumb img`); if(im) im.src=x.opt.corpo[s.corpo].img; }
   document.getElementById('pr-'+x.id).textContent = brl(pr(x)); render(); };
-document.addEventListener('change',onOp); document.addEventListener('input',onOp);
+document.addEventListener('change',onOp);
+document.querySelectorAll('.gal').forEach(g=>g.addEventListener('click',()=>{const n=g.children.length,i=Math.round(g.scrollLeft/g.clientWidth);g.scrollTo({left:((i+1)%n)*g.clientWidth,behavior:'smooth'})}));
+document.querySelectorAll('.gal').forEach(g=>g.addEventListener('scroll',()=>{const i=Math.round(g.scrollLeft/g.clientWidth);g.parentElement.querySelectorAll('.dots i').forEach((d,k)=>d.classList.toggle('on',k===i))},{passive:true})); document.addEventListener('input',onOp);
 document.getElementById('frm').addEventListener('input',render);
 const d = WHATS.slice(2); document.getElementById('numtxt').textContent = d.length>=10 && /[1-9]/.test(d) ? `(${d.slice(0,2)}) ${d.slice(2,-4)}-${d.slice(-4)}` : '';
 try{const s=JSON.parse(localStorage.getItem('km3d-pedido')||'{}');for(const k in s) if(P.some(x=>x.id===k&&x.ativo===true)) q[k]=+s[k]||0}catch(e){}
