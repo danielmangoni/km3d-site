@@ -21,6 +21,7 @@
 --mute:light-dark(#5b616b,#9aa1ad);--deep:#15171c;--acc:#3d7bff;--line:light-dark(#e2e5ea,#272b33);--ok:#1fa855}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;padding-bottom:110px}
 h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;line-height:1.1;margin:0;text-wrap:balance}
 .band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
@@ -114,6 +115,12 @@ footer p{margin:0 0 6px}
 </div></nav>
 
 <main>
+  <section class="band" id="breve" hidden><div class="wrap">
+    <h2>Catálogo em preparação</h2>
+    <p class="sub">Estamos testando cada peça antes de colocar à venda. Enquanto isso, fale com a gente pelo WhatsApp para encomendas e peças sob medida.</p>
+    <p><a class="send" style="display:inline-flex" href="https://wa.me/5551997784222?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20KM%203D%20Solution." target="_blank" rel="noopener">Falar no WhatsApp</a></p>
+  </div></section>
+
   <section class="band" id="balcao"><div class="wrap">
     <h2>Para o dia a dia</h2>
     <p class="sub">Peças pequenas e úteis, com preço de balcão.</p>
@@ -159,16 +166,16 @@ const WHATS = '5551997784222'; // DDI 55 + DDD + número, só dígitos
 // img:'fotos/arquivo.jpg' mostra a foto (ilustr:true marca como imagem ilustrativa)
 // ativo:false esconde o produto; ativo:'breve' mostra sem preço nem pedido
 const P = [
-  {id:'destacador',g:'balcao',ativo:true,n:'Destacador de comprimidos',d:'Encaixe a cartela e empurre: o comprimido sai por baixo, sem usar a unha.',p:14.90,ic:'blister',img:'fotos/01-destacador-comprimidos-800.jpg'},
-  {id:'espremedor',g:'balcao',ativo:true,n:'Espremedor de tubo',d:'Passe o tubo pela fenda e aproveite até o fim a pomada, o creme ou a pasta de dente.',p:7.90,ic:'tubo',img:'fotos/02-espremedor-tubo-800.jpg'},
-  {id:'ima',g:'balcao',ativo:true,n:'Ímã “Tomei o remédio?”',d:'Para a geladeira. Gire o disco até o dia da semana e não fique na dúvida se já tomou.',p:14.90,ic:'ima',img:'fotos/03-ima-tomei-remedio-800.jpg'},
-  {id:'taca',g:'balcao',ativo:true,n:'Marcador de taça (kit com 6)',d:'Seis anéis numerados de 1 a 6, cada um de uma cor. Cada convidado sabe qual é a sua taça.',p:24.90,ic:'taca',img:'fotos/04-marcador-taca-kit6-800.jpg'},
-  {id:'fidget',g:'balcao',ativo:true,n:'Fidget articulado de mesa',d:'Corrente de 10 elos que dobram e giram, para as mãos inquietas no escritório. Uso adulto.',p:19.90,ic:'fidget',img:'fotos/05-fidget-articulado-800.jpg'},
-  {id:'clicker',g:'balcao',ativo:true,n:'Clicker 2 em 1',d:'Trilho que desliza e estala, mais um botão com clique de teclado. Tem 8,2 x 2,6 cm. Uso adulto.',p:16.90,ic:'clicker',img:'fotos/06-clicker-termo-800.jpg'},
-  {id:'painel',g:'casa',ativo:true,n:'Painel vazado modular (kit com 4)',d:'Quatro placas de 11,5 cm com padrões diferentes: colmeia, círculos, ondas e voronoi. Já vêm com furos para pendurar.',p:74.90,ic:'painel',img:'fotos/07-painel-vazado-kit4-800.jpg'},
-  {id:'canetas',g:'casa',ativo:true,n:'Porta-canetas vazado',d:'Sextavado de 9,5 cm de altura com recortes em losango. Organiza a mesa com um desenho leve.',p:49.90,ic:'canetas',img:'fotos/08-porta-canetas-800.jpg'},
-  {id:'esfera',g:'casa',ativo:true,n:'Esfera luminária vazada',d:'Esfera de 9 cm para usar com vela LED: projeta desenhos de luz na parede. Vela não inclusa.',p:74.90,ic:'esfera',img:'fotos/09-esfera-vazada-800.jpg'},
-  {id:'escovas',g:'casa',ativo:true,n:'Porta-escovas com nomes',d:'De bancada, com o nome de cada pessoa da casa e lugar para o creme dental. Pode ficar na bancada ou ir para a parede com fita. Escolha o tamanho e as cores.',p:69.90,img:'fotos/10-porta-escovas-branco-800.jpg',
+  {id:'destacador',g:'balcao',ativo:false,n:'Destacador de comprimidos',d:'Encaixe a cartela e empurre: o comprimido sai por baixo, sem usar a unha.',p:14.90,ic:'blister',img:'fotos/01-destacador-comprimidos-800.jpg'},
+  {id:'espremedor',g:'balcao',ativo:false,n:'Espremedor de tubo',d:'Passe o tubo pela fenda e aproveite até o fim a pomada, o creme ou a pasta de dente.',p:7.90,ic:'tubo',img:'fotos/02-espremedor-tubo-800.jpg'},
+  {id:'ima',g:'balcao',ativo:false,n:'Ímã “Tomei o remédio?”',d:'Para a geladeira. Gire o disco até o dia da semana e não fique na dúvida se já tomou.',p:14.90,ic:'ima',img:'fotos/03-ima-tomei-remedio-800.jpg'},
+  {id:'taca',g:'balcao',ativo:false,n:'Marcador de taça (kit com 6)',d:'Seis anéis numerados de 1 a 6, cada um de uma cor. Cada convidado sabe qual é a sua taça.',p:24.90,ic:'taca',img:'fotos/04-marcador-taca-kit6-800.jpg'},
+  {id:'fidget',g:'balcao',ativo:false,n:'Fidget articulado de mesa',d:'Corrente de 10 elos que dobram e giram, para as mãos inquietas no escritório. Uso adulto.',p:19.90,ic:'fidget',img:'fotos/05-fidget-articulado-800.jpg'},
+  {id:'clicker',g:'balcao',ativo:false,n:'Clicker 2 em 1',d:'Trilho que desliza e estala, mais um botão com clique de teclado. Tem 8,2 x 2,6 cm. Uso adulto.',p:16.90,ic:'clicker',img:'fotos/06-clicker-termo-800.jpg'},
+  {id:'painel',g:'casa',ativo:false,n:'Painel vazado modular (kit com 4)',d:'Quatro placas de 11,5 cm com padrões diferentes: colmeia, círculos, ondas e voronoi. Já vêm com furos para pendurar.',p:74.90,ic:'painel',img:'fotos/07-painel-vazado-kit4-800.jpg'},
+  {id:'canetas',g:'casa',ativo:false,n:'Porta-canetas vazado',d:'Sextavado de 9,5 cm de altura com recortes em losango. Organiza a mesa com um desenho leve.',p:49.90,ic:'canetas',img:'fotos/08-porta-canetas-800.jpg'},
+  {id:'esfera',g:'casa',ativo:false,n:'Esfera luminária vazada',d:'Esfera de 9 cm para usar com vela LED: projeta desenhos de luz na parede. Vela não inclusa.',p:74.90,ic:'esfera',img:'fotos/09-esfera-vazada-800.jpg'},
+  {id:'escovas',g:'casa',ativo:false,n:'Porta-escovas com nomes',d:'De bancada, com o nome de cada pessoa da casa e lugar para o creme dental. Pode ficar na bancada ou ir para a parede com fita. Escolha o tamanho e as cores.',p:69.90,img:'fotos/10-porta-escovas-branco-800.jpg',
    opt:{tam:[{n:'2 escovas',p:69.90},{n:'4 escovas',p:84.90},{n:'6 escovas',p:99.90}],
         corpo:[{n:'Branco',img:'fotos/10-porta-escovas-branco-800.jpg'},{n:'Preto',img:'fotos/10-porta-escovas-preto-800.jpg'},{n:'Rainbow',img:'fotos/10-porta-escovas-rainbow-800.jpg'},{n:'Azul'},{n:'Verde oliva'}],
         nome:[{n:'Preto'},{n:'Branco'},{n:'Azul'},{n:'Verde oliva'},{n:'Rainbow'},{n:'Muda de cor (verde/roxo)'}],nomes:true}}
@@ -200,7 +207,9 @@ const card = x => `<article class="card${x.ativo==='breve'?' soon':''}" id="p-${
   <div class="bd"><h3>${x.n}</h3><p>${x.d}</p>${opts(x)}
   ${x.ativo==='breve'?'<span class="tag">Em breve</span>':`<div class="row"><span class="price" id="pr-${x.id}">${x.opt?'a partir de ':''}${brl(x.p)}</span><span class="ctl" data-id="${x.id}"></span></div>`}
   </div></article>`;
-for (const g of ['balcao','casa']) document.getElementById('g-'+g).innerHTML = P.filter(x=>x.g===g && x.ativo).map(card).join('');
+for (const g of ['balcao','casa']) { const ls=P.filter(x=>x.g===g && x.ativo); document.getElementById('g-'+g).innerHTML = ls.map(card).join(''); document.getElementById(g).hidden = !ls.length; }
+document.getElementById('breve').hidden = P.some(x=>x.ativo);
+if(!P.some(x=>x.ativo)){ for (const s of ['nav','#pedido','.bar']) { const el=document.querySelector(s); if(el) el.hidden=true; } document.body.style.paddingBottom='0'; }
 
 const ctl = id => q[id] ? `<div class="qty on"><button type="button" data-a="-" data-id="${id}" aria-label="Diminuir">−</button><output aria-live="polite">${q[id]}</output><button type="button" data-a="+" data-id="${id}" aria-label="Aumentar">+</button></div>`
   : `<button type="button" class="add" data-a="+" data-id="${id}">Adicionar</button>`;
