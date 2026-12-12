@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Curso prático de impressão 3D – KM 3D Solution</title>
+<meta name="description" content="Curso gratuito da KM 3D Solution: 21 aulas curtas de impressão 3D na Bambu Lab X2D, cada uma com um teste para fazer na impressora. Crie seu acesso com seu e-mail.">
+<meta property="og:title" content="Curso prático de impressão 3D – KM 3D Solution">
+<meta property="og:description" content="21 aulas curtas, cada uma com um teste na impressora. Grátis, com acesso pelo seu e-mail.">
+<meta property="og:url" content="https://km3d.com.br/curso/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f4f5f7,#0e1014);--card:light-dark(#ffffff,#171a20);--ink:light-dark(#111317,#eceef2);
+--mute:light-dark(#5b616b,#9aa1ad);--deep:#15171c;--acc:#3d7bff;--line:light-dark(#e2e5ea,#272b33);--err:#d93b3b;--ok:#1fa855}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif}
+h1,h2{font-family:"Space Grotesk",Inter,sans-serif;line-height:1.1;margin:0;text-wrap:balance}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1080px;margin:0 auto}
+header{background:var(--deep) radial-gradient(circle at 1px 1px,rgba(255,255,255,.07) 1px,transparent 0) 0 0/22px 22px;color:#f1f3f6}
+.hero{display:grid;gap:24px;align-items:start}
+@media(min-width:820px){.hero{grid-template-columns:1.1fr .9fr}}
+.brand{font:700 15px "Space Grotesk",sans-serif;letter-spacing:.02em;opacity:.85;display:flex;gap:8px;align-items:center;color:inherit;text-decoration:none}
+.brand svg{width:22px;height:22px}
+h1{font-size:clamp(30px,6vw,46px);margin:12px 0}
+.lead{font-size:17px;max-width:40ch;color:#b9c0cb;margin:0}
+.steps{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0;padding:0;list-style:none}
+.steps li{background:rgba(255,255,255,.1);border-radius:99px;padding:6px 12px;font-size:14px}
+.steps b{color:var(--acc)}
+ul.topics{margin:18px 0 0;padding-left:20px;color:#b9c0cb;font-size:15px}
+.box{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:18px;padding:20px;display:grid;gap:14px}
+.box h2{font-size:22px}
+.tabs{display:grid;grid-template-columns:1fr 1fr;border:1.5px solid var(--line);border-radius:12px;overflow:hidden}
+.tabs button{border:0;background:transparent;color:var(--ink);font:600 15px Inter,sans-serif;min-height:44px;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--acc);color:#fff}
+form{display:grid;gap:12px}
+label{font-weight:600;font-size:15px;display:grid;gap:6px}
+input{font:16px Inter,sans-serif;padding:12px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);width:100%;min-height:46px}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;min-height:48px;border-radius:12px;border:0;background:var(--acc);color:#fff;font:600 16px Inter,sans-serif;cursor:pointer;padding:0 16px;text-decoration:none}
+.btn.alt{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.btn:disabled{opacity:.6;cursor:wait}
+.btn svg{width:20px;height:20px}
+.link{background:none;border:0;padding:0;color:var(--acc);font:inherit;font-size:14px;cursor:pointer;text-decoration:underline;justify-self:start}
+.or{display:flex;align-items:center;gap:10px;color:var(--mute);font-size:13px}.or::before,.or::after{content:"";flex:1;border-top:1px solid var(--line)}
+.msg{margin:0;font-size:15px;padding:10px 12px;border-radius:10px;background:light-dark(#eef3ff,#1a2233)}
+.msg.err{background:light-dark(#fdeeee,#2c1a1a);color:light-dark(#a32020,#ffb4b4)}
+.note{font-size:13px;color:var(--mute);margin:0}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+footer{color:var(--mute);font-size:14px}
+footer a{color:inherit}
+</style>
+</head>
+<body>
+<header class="band">
+  <div class="wrap hero">
+    <div>
+      <a class="brand" href="/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l9 5v10l-9 5-9-5V7z" fill="none" stroke="#3d7bff" stroke-width="2" stroke-linejoin="round"/><path d="M3 7l9 5 9-5M12 12v10" fill="none" stroke="#9aa1ad" stroke-width="1.6"/></svg>KM 3D Solution</a>
+      <h1>Curso prático de impressão 3D</h1>
+      <p class="lead">21 aulas curtas para a Bambu Lab X2D. Pouca leitura e muito teste: cada aula traz 3 ideias, uma peça para imprimir e o que observar nela.</p>
+      <ol class="steps"><li><b>1</b> Crie seu acesso</li><li><b>2</b> Comece pela Aula 1</li></ol>
+      <ul class="topics">
+        <li>Iniciante: primeira camada, altura de camada, filamento úmido</li>
+        <li>Intermediário: resistência, orientação, suporte, imprimir mais rápido</li>
+        <li>Materiais: PLA, PETG, TPU, ABS e ASA</li>
+        <li>Avançado: encaixes, duas cores sem desperdício, modificadores, ímã embutido, acabamento</li>
+      </ul>
+    </div>
+
+    <div class="box" id="caixa" aria-live="polite">
+      <p class="msg" id="carregando">Carregando…</p>
+
+      <!-- Entrar / criar acesso -->
+      <div id="v-login" hidden style="display:grid;gap:14px">
+        <h2>Acesse o curso grátis</h2>
+        <div class="tabs" role="tablist">
+          <button type="button" role="tab" id="t-novo" aria-selected="true">Criar acesso</button>
+          <button type="button" role="tab" id="t-entrar" aria-selected="false">Já tenho acesso</button>
+        </div>
+        <form id="f-login" novalidate>
+          <label id="l-nome">Nome completo<input id="nome" autocomplete="name" required></label>
+          <label>E-mail<input id="email" type="email" autocomplete="email" inputmode="email" required></label>
+          <label>Senha<input id="senha" type="password" autocomplete="new-password" minlength="6" required placeholder="Pelo menos 6 caracteres"></label>
+          <button class="btn" id="b-enviar" type="submit">Criar acesso</button>
+          <button class="link" id="b-esqueci" type="button" hidden>Esqueci a senha</button>
+        </form>
+        <p class="note">Usamos seu e-mail só para o acesso ao curso e, às vezes, para avisar de aulas novas. Você pode pedir para apagar seu cadastro pelo WhatsApp da KM 3D Solution.</p>
+      </div>
+
+      <p class="msg" id="msg" hidden></p>
+    </div>
+  </div>
+</header>
+
+<footer class="band"><div class="wrap">
+  <p><b>KM 3D Solution</b> · impressão 3D sob encomenda · <a href="/">ver o catálogo</a></p>
+</div></footer>
+
+<script type="module">
+import { firebaseConfig, CURSO_DOC, SDK } from './firebase-config.js';
+const $ = id => document.getElementById(id);
+const msg = (t, err) => { const m = $('msg'); m.hidden = !t; m.textContent = t || ''; m.classList.toggle('err', !!err); };
+const show = v => { $('carregando').hidden = true; for (const x of ['v-login']) $(x).hidden = x !== v; };
+
+if (firebaseConfig.apiKey.startsWith('COLE')) {
+  $('carregando').textContent = 'O acesso ao curso abre em breve.';
+  throw new Error('firebase-config.js ainda sem configuração');
+}
+
+const { initializeApp } = await import(`${SDK}/firebase-app.js`);
+const A = await import(`${SDK}/firebase-auth.js`);
+const F = await import(`${SDK}/firebase-firestore.js`);
+const app = initializeApp(firebaseConfig);
+const auth = A.getAuth(app);
+auth.languageCode = 'pt-BR';
+const db = F.getFirestore(app);
+
+const ERROS = {
+  'auth/email-already-in-use': 'Esse e-mail já tem acesso. Toque em “Já tenho acesso” para entrar.',
+  'auth/invalid-email': 'Confira o e-mail digitado.',
+  'auth/weak-password': 'A senha precisa ter pelo menos 6 caracteres.',
+  'auth/invalid-credential': 'E-mail ou senha não conferem.',
+  'auth/wrong-password': 'E-mail ou senha não conferem.',
+  'auth/user-not-found': 'Não achamos esse e-mail. Toque em “Criar acesso”.',
+  'auth/too-many-requests': 'Muitas tentativas. Espere alguns minutos e tente de novo.',
+  'auth/network-request-failed': 'Sem conexão. Confira a internet e tente de novo.'
+};
+const erro = e => msg(ERROS[e?.code] || 'Não deu certo agora. Tente de novo em instantes.', true);
+
+// "Sair" vindo de dentro do curso
+if (new URLSearchParams(location.search).has('sair')) {
+  await A.signOut(auth);
+  history.replaceState(null, '', location.pathname);
+}
+
+let modo = 'novo';
+const setModo = m => {
+  modo = m;
+  $('t-novo').setAttribute('aria-selected', m === 'novo');
+  $('t-entrar').setAttribute('aria-selected', m === 'entrar');
+  $('l-nome').hidden = m !== 'novo';
+  $('b-esqueci').hidden = m !== 'entrar';
+  $('senha').autocomplete = m === 'novo' ? 'new-password' : 'current-password';
+  $('b-enviar').textContent = m === 'novo' ? 'Criar acesso' : 'Entrar';
+  msg('');
+};
+$('t-novo').onclick = () => setModo('novo');
+$('t-entrar').onclick = () => setModo('entrar');
+
+async function registrarAluno(u, nome) {
+  const ref = F.doc(db, 'alunos', u.uid);
+  const dados = { email: u.email, ultimo: F.serverTimestamp() };
+  if (nome || u.displayName) dados.nome = nome || u.displayName;
+  try {
+    const s = await F.getDoc(ref);
+    if (!s.exists()) dados.criado = F.serverTimestamp();
+    await F.setDoc(ref, dados, { merge: true });
+  } catch (e) { console.warn('cadastro do aluno', e); }
+}
+
+async function abrirCurso(u) {
+  $('carregando').hidden = false; $('carregando').textContent = 'Abrindo o curso…';
+  $('v-login').hidden = true;
+  await registrarAluno(u, sessionStorage.getItem('km3d-nome'));
+  let html;
+  try {
+    const s = await F.getDoc(F.doc(db, ...CURSO_DOC));
+    html = s.exists() ? s.data().html : null;
+  } catch (e) { console.error(e); }
+  if (!html) { $('carregando').textContent = 'Seu acesso está criado. O curso está sendo atualizado; volte em alguns minutos.'; return; }
+  const barra = `<div style="position:fixed;right:12px;bottom:12px;z-index:99;display:flex;gap:8px;align-items:center;font:13px Inter,system-ui,sans-serif;background:rgba(21,23,28,.92);color:#eceef2;padding:6px 6px 6px 12px;border-radius:99px;box-shadow:0 2px 10px rgba(0,0,0,.25)">${u.email.replace(/[<>&"]/g, '')}<a href="/curso/?sair=1" style="color:#fff;background:#3d7bff;border-radius:99px;padding:6px 12px;text-decoration:none;font-weight:600">Sair</a></div>`;
+  html = html.replace(/<body([^>]*)>/i, m => m + barra);
+  document.open(); document.write(html); document.close();
+}
+
+A.onAuthStateChanged(auth, async u => {
+  if (!u) { show('v-login'); return; }
+  abrirCurso(u);
+});
+
+$('f-login').onsubmit = async ev => {
+  ev.preventDefault(); msg('');
+  const email = $('email').value.trim(), senha = $('senha').value, nome = $('nome').value.trim();
+  const b = $('b-enviar'); b.disabled = true;
+  try {
+    if (modo === 'novo') {
+      if (nome.split(/\s+/).length < 2) { msg('Digite seu nome completo (nome e sobrenome).', true); return; }
+      sessionStorage.setItem('km3d-nome', nome);
+      const c = await A.createUserWithEmailAndPassword(auth, email, senha);
+      await A.updateProfile(c.user, { displayName: nome });
+    } else {
+      await A.signInWithEmailAndPassword(auth, email, senha);
+    }
+  } catch (e) { erro(e); } finally { b.disabled = false; }
+};
+
+$('b-esqueci').onclick = async () => {
+  const email = $('email').value.trim();
+  if (!email) { msg('Digite seu e-mail acima e toque de novo em “Esqueci a senha”.', true); return; }
+  try { await A.sendPasswordResetEmail(auth, email, { url: location.origin + '/curso/' }); msg('Se esse e-mail tiver acesso, enviamos um link para criar uma senha nova.'); }
+  catch (e) { erro(e); }
+};
+
+
+</script>
+</body>
+</html>

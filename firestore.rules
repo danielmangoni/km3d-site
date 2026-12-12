@@ -1,0 +1,25 @@
+// Regras do Firestore para o curso (cole no console: Firestore > Regras > Publicar).
+// Troque EMAIL_DO_ADMIN pelo e-mail que vai publicar o curso pela página /curso/admin.html.
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{db}/documents {
+    function logado() { return request.auth != null; }
+    // Admin entra pelo Google na página admin (e-mail já vem confirmado).
+    function admin() { return logado() && request.auth.token.email_verified == true
+      && request.auth.token.email == 'EMAIL_DO_ADMIN'; }
+
+    // Conteúdo do curso: qualquer pessoa com acesso criado lê; só o admin grava.
+    match /cursos/{id} {
+      allow read: if logado();
+      allow write: if admin();
+    }
+
+    // Cadastro de cada aluno: a pessoa grava só o próprio registro; o admin lê todos.
+    match /alunos/{uid} {
+      allow read: if admin() || (request.auth != null && request.auth.uid == uid);
+      allow create, update: if request.auth != null && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['email', 'nome', 'criado', 'ultimo'])
+        && request.resource.data.email == request.auth.token.email;
+    }
+  }
+}
