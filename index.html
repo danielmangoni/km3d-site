@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>KM 3D Solution – Catálogo</title>
-<meta name="description" content="KM 3D Solution: peças e utilidades impressas em 3D. Veja o catálogo e faça seu pedido pelo WhatsApp.">
-<meta property="og:title" content="KM 3D Solution – Catálogo">
+<title>K&amp;M 3D – Catálogo</title>
+<meta name="description" content="K&amp;M 3D: peças e utilidades impressas em 3D. Veja o catálogo e faça seu pedido pelo WhatsApp.">
+<meta property="og:title" content="K&amp;M 3D – Catálogo">
 <meta property="og:description" content="Peças e utilidades impressas em 3D. Peça pelo WhatsApp.">
 <meta property="og:url" content="https://km3d.com.br/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -91,7 +91,7 @@ footer p{margin:0 0 6px}
 <header class="band">
   <div class="wrap hero">
     <div>
-      <div class="brand"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l9 5v10l-9 5-9-5V7z" fill="none" stroke="#3d7bff" stroke-width="2" stroke-linejoin="round"/><path d="M3 7l9 5 9-5M12 12v10" fill="none" stroke="#9aa1ad" stroke-width="1.6"/></svg>KM 3D Solution</div>
+      <div class="brand"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l9 5v10l-9 5-9-5V7z" fill="none" stroke="#3d7bff" stroke-width="2" stroke-linejoin="round"/><path d="M3 7l9 5 9-5M12 12v10" fill="none" stroke="#9aa1ad" stroke-width="1.6"/></svg>K&amp;M 3D</div>
       <h1>Pequenas soluções impressas em 3D, feitas aqui perto</h1>
       <p class="lead">Escolha o que quiser, monte o pedido e envie pelo WhatsApp. Você retira aqui no balcão.</p>
       <ol class="steps">
@@ -128,7 +128,7 @@ footer p{margin:0 0 6px}
   <section class="band" id="breve" hidden><div class="wrap">
     <h2>Catálogo em preparação</h2>
     <p class="sub">Estamos testando cada peça antes de colocar à venda. Enquanto isso, fale com a gente pelo WhatsApp para encomendas e peças sob medida.</p>
-    <p><a class="send" style="display:inline-flex" href="https://wa.me/5551997784222?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20KM%203D%20Solution." target="_blank" rel="noopener">Falar no WhatsApp</a></p>
+    <p><a class="send" style="display:inline-flex" href="https://wa.me/5551997784222?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20K%26M%203D." target="_blank" rel="noopener">Falar no WhatsApp</a></p>
   </div></section>
 
   <section class="band" id="produtos"><div class="wrap">
@@ -150,7 +150,7 @@ footer p{margin:0 0 6px}
 </main>
 
 <footer class="band"><div class="wrap">
-  <p><b>KM 3D Solution</b> · impressão 3D sob encomenda</p>
+  <p><b>K&amp;M 3D</b> · impressão 3D sob encomenda</p>
   <p>Pedidos pelo WhatsApp <span id="numtxt"></span> · Daniel Mangoni</p>
   <p><a href="https://km3d.com.br" target="_blank" rel="noopener" style="color:inherit">KM3D.com.br</a></p>
 </div></footer>
@@ -223,7 +223,7 @@ function msg(){
   const it = P.filter(x=>q[x.id]);
   const nome = document.getElementById('nome').value.trim();
   const obs = document.getElementById('obs').value.trim();
-  let t = 'Olá! Quero fazer uma encomenda KM 3D Solution:\n';
+  let t = 'Olá! Quero fazer uma encomenda K&M 3D:\n';
   for (const x of it) t += `\n• ${q[x.id]}x ${lab(x)} (${brl(pr(x)*q[x.id])})`;
   t += `\n\nTotal: ${brl(total())}`;
   if (obs) t += `\nDetalhes: ${obs}`;
