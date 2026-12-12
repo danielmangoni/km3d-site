@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Curso – administração</title>
+<style>
+:root{color-scheme:light dark;--line:light-dark(#e2e5ea,#272b33);--acc:#3d7bff;--mute:light-dark(#5b616b,#9aa1ad)}
+body{margin:0;font:16px/1.5 Inter,system-ui,sans-serif;background:light-dark(#f4f5f7,#0e1014);color:light-dark(#111317,#eceef2)}
+main{max-width:760px;margin:0 auto;padding:24px 16px;display:grid;gap:18px}
+section{border:1px solid var(--line);border-radius:14px;padding:16px;display:grid;gap:10px;background:light-dark(#fff,#171a20)}
+h1,h2{margin:0;font-family:"Space Grotesk",Inter,sans-serif}h2{font-size:19px}
+button{min-height:44px;border-radius:10px;border:0;background:var(--acc);color:#fff;font:600 15px Inter,sans-serif;padding:0 16px;cursor:pointer;justify-self:start}
+button.alt{background:transparent;color:inherit;border:1.5px solid var(--line)}
+.m{color:var(--mute);font-size:14px;margin:0}
+table{border-collapse:collapse;width:100%;font-size:14px}td,th{border-bottom:1px solid var(--line);padding:6px 4px;text-align:left}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<h1>Curso – administração</h1>
+<p class="m" id="st">Carregando…</p>
+<button id="b-entrar" hidden>Entrar com Google</button>
+
+<section id="s-admin" hidden>
+  <h2>Publicar ou atualizar o curso</h2>
+  <p class="m">Escolha o arquivo HTML do curso (versão para o site). Quem já tem acesso passa a ver a versão nova na próxima vez que abrir.</p>
+  <input type="file" id="arq" accept=".html,text/html">
+  <button id="b-pub">Publicar</button>
+  <p class="m" id="pub"></p>
+</section>
+
+<section id="s-alunos" hidden>
+  <h2>Alunos cadastrados <span id="n"></span></h2>
+  <button class="alt" id="b-csv">Baixar lista (CSV)</button>
+  <table><thead><tr><th>Nome</th><th>E-mail</th><th>Cadastro</th><th>Último acesso</th></tr></thead><tbody id="tb"></tbody></table>
+</section>
+
+<button class="alt" id="b-sair" hidden>Sair</button>
+</main>
+
+<script type="module">
+import { firebaseConfig, CURSO_DOC, SDK } from './firebase-config.js';
+const $ = id => document.getElementById(id);
+if (firebaseConfig.apiKey.startsWith('COLE')) { $('st').textContent = 'Falta colar a configuração em curso/firebase-config.js.'; throw 0; }
+const { initializeApp } = await import(`${SDK}/firebase-app.js`);
+const A = await import(`${SDK}/firebase-auth.js`);
+const F = await import(`${SDK}/firebase-firestore.js`);
+const app = initializeApp(firebaseConfig);
+const auth = A.getAuth(app); auth.languageCode = 'pt-BR';
+const db = F.getFirestore(app);
+const dt = v => v?.toDate ? v.toDate().toLocaleString('pt-BR') : '';
+let alunos = [];
+
+$('b-entrar').onclick = () => A.signInWithPopup(auth, new A.GoogleAuthProvider()).catch(e => $('st').textContent = 'Erro: ' + e.code);
+$('b-sair').onclick = () => A.signOut(auth);
+
+A.onAuthStateChanged(auth, async u => {
+  for (const id of ['s-admin', 's-alunos', 'b-sair']) $(id).hidden = !u;
+  $('b-entrar').hidden = !!u;
+  if (!u) { $('st').textContent = 'Entre com a conta Google do administrador.'; return; }
+  $('st').textContent = 'Conectado como ' + u.email;
+  try {
+    const c = await F.getDoc(F.doc(db, ...CURSO_DOC));
+    $('pub').textContent = c.exists() ? `Curso publicado. Última atualização: ${dt(c.data().atualizado)} (${Math.round(c.data().html.length / 1024)} KB).` : 'Curso ainda não publicado.';
+    const q = await F.getDocs(F.collection(db, 'alunos'));
+    alunos = q.docs.map(d => d.data()).sort((a, b) => (b.criado?.seconds || 0) - (a.criado?.seconds || 0));
+    $('n').textContent = `(${alunos.length})`;
+    $('tb').replaceChildren(...alunos.map(a => { const tr = document.createElement('tr'); for (const v of [a.nome, a.email, dt(a.criado), dt(a.ultimo)]) { const td = document.createElement('td'); td.textContent = v || ''; tr.append(td); } return tr; }));
+  } catch (e) {
+    $('st').textContent = `Conectado como ${u.email}, mas sem permissão de administrador (confira o e-mail nas regras do Firestore).`;
+    $('s-alunos').hidden = true;
+  }
+});
+
+$('b-pub').onclick = async () => {
+  const f = $('arq').files[0];
+  if (!f) { $('pub').textContent = 'Escolha o arquivo primeiro.'; return; }
+  const html = await f.text();
+  if (!/<body/i.test(html)) { $('pub').textContent = 'Esse arquivo não parece uma página HTML.'; return; }
+  try {
+    await F.setDoc(F.doc(db, ...CURSO_DOC), { html, arquivo: f.name, atualizado: F.serverTimestamp() });
+    $('pub').textContent = `Publicado: ${f.name} (${Math.round(html.length / 1024)} KB).`;
+  } catch (e) { $('pub').textContent = 'Não publicou: ' + e.code; }
+};
+
+$('b-csv').onclick = () => {
+  const esc = v => `"${String(v || '').replace(/"/g, '""')}"`;
+  const csv = 'nome;email;cadastro;ultimo_acesso\n' + alunos.map(a => [a.nome, a.email, dt(a.criado), dt(a.ultimo)].map(esc).join(';')).join('\n');
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob(['﻿' + csv], { type: 'text/csv' }));
+  a.download = 'alunos-curso-km3d.csv'; a.click();
+};
+</script>
+</body>
+</html>
