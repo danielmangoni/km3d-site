@@ -8,58 +8,62 @@
 <meta property="og:title" content="Cursos grátis de impressão 3D e pintura – K&amp;M 3D">
 <meta property="og:description" content="Impressão 3D (21 aulas) e pintura de peças (20 aulas). Grátis, com acesso pelo seu e-mail.">
 <meta property="og:url" content="https://km3d.com.br/curso/">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#101c47">
 <style>
-:root{color-scheme:light dark;
---bg:light-dark(#f4f5f7,#0e1014);--card:light-dark(#ffffff,#171a20);--ink:light-dark(#111317,#eceef2);
---mute:light-dark(#5b616b,#9aa1ad);--deep:#15171c;--acc:#3d7bff;--line:light-dark(#e2e5ea,#272b33);--err:#d93b3b;--ok:#1fa855}
+:root{color-scheme:light;
+--bg:#f6f8ff;--card:#ffffff;--ink:#101c47;--mute:#516080;--deep:#101c47;--acc:#2834da;--line:#d9e0f3;--err:#d93b3b;--ok:#1fa855;--grad:linear-gradient(105deg,#b3bbff,#80f8ec)}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif}
-h1,h2{font-family:"Space Grotesk",Inter,sans-serif;line-height:1.1;margin:0;text-wrap:balance}
+body{margin:0;background:var(--deep);color:var(--ink);font:16px/1.55 'Segoe UI',Arial,sans-serif}
+h1,h2{font-family:'Segoe UI',Arial,sans-serif;line-height:1.1;margin:0;text-wrap:balance}
 .band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
 .wrap{max-width:1080px;margin:0 auto}
-header{background:var(--deep) radial-gradient(circle at 1px 1px,rgba(255,255,255,.07) 1px,transparent 0) 0 0/22px 22px;color:#f1f3f6}
+header{position:relative;overflow:hidden;color:#fff;background:radial-gradient(ellipse at 51% 110%,#21407c55,transparent 65%),var(--deep)}
+.wave{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+header .wrap{position:relative}
+h1,h2{letter-spacing:-.04em}
+h1 em{font-style:normal;color:#8ff5ef}
 .hero{display:grid;gap:24px;align-items:start}
 @media(min-width:820px){.hero{grid-template-columns:1.1fr .9fr}}
-.brand{font:700 15px "Space Grotesk",sans-serif;letter-spacing:.02em;opacity:.85;display:flex;gap:8px;align-items:center;color:inherit;text-decoration:none}
-.brand svg{width:22px;height:22px}
+.brand{font:700 15px 'Segoe UI',Arial,sans-serif;letter-spacing:.02em;opacity:.85;display:flex;gap:8px;align-items:center;color:inherit;text-decoration:none}
+.brand img{display:block;width:150px;height:auto}
 h1{font-size:clamp(30px,6vw,46px);margin:12px 0}
-.lead{font-size:17px;max-width:40ch;color:#b9c0cb;margin:0}
+.lead{font-size:17px;max-width:40ch;color:#c9d5ee;margin:0}
 .steps{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0;padding:0;list-style:none}
 .steps li{background:rgba(255,255,255,.1);border-radius:99px;padding:6px 12px;font-size:14px}
-.steps b{color:var(--acc)}
-ul.topics{margin:18px 0 0;padding-left:20px;color:#b9c0cb;font-size:15px}
-.box{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:18px;padding:20px;display:grid;gap:14px}
+.steps b{color:#8ff5ef}
+ul.topics{margin:18px 0 0;padding-left:20px;color:#c9d5ee;font-size:15px}
+.box{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:23px;padding:20px;display:grid;gap:14px}
 .box h2{font-size:22px}
 .tabs{display:grid;grid-template-columns:1fr 1fr;border:1.5px solid var(--line);border-radius:12px;overflow:hidden}
-.tabs button{border:0;background:transparent;color:var(--ink);font:600 15px Inter,sans-serif;min-height:44px;cursor:pointer}
-.tabs button[aria-selected=true]{background:var(--acc);color:#fff}
+.tabs button{border:0;background:transparent;color:var(--ink);font:600 15px 'Segoe UI',Arial,sans-serif;min-height:44px;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--deep);color:#fff}
 form{display:grid;gap:12px}
 label{font-weight:600;font-size:15px;display:grid;gap:6px}
-input{font:16px Inter,sans-serif;padding:12px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);width:100%;min-height:46px}
-.btn{display:flex;align-items:center;justify-content:center;gap:10px;min-height:48px;border-radius:12px;border:0;background:var(--acc);color:#fff;font:600 16px Inter,sans-serif;cursor:pointer;padding:0 16px;text-decoration:none}
+input{font:16px 'Segoe UI',Arial,sans-serif;padding:12px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);width:100%;min-height:46px}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;min-height:48px;border-radius:30px;border:0;background:var(--grad);color:var(--deep);font:700 16px 'Segoe UI',Arial,sans-serif;cursor:pointer;padding:0 16px;text-decoration:none}
 .btn.alt{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.curso .btn{background:var(--deep);color:#fff}
 .btn:disabled{opacity:.6;cursor:wait}
 .btn svg{width:20px;height:20px}
 .link{background:none;border:0;padding:0;color:var(--acc);font:inherit;font-size:14px;cursor:pointer;text-decoration:underline;justify-self:start}
 .or{display:flex;align-items:center;gap:10px;color:var(--mute);font-size:13px}.or::before,.or::after{content:"";flex:1;border-top:1px solid var(--line)}
-.msg{margin:0;font-size:15px;padding:10px 12px;border-radius:10px;background:light-dark(#eef3ff,#1a2233)}
-.msg.err{background:light-dark(#fdeeee,#2c1a1a);color:light-dark(#a32020,#ffb4b4)}
-.curso{border:1.5px solid var(--line);border-radius:14px;padding:14px;display:grid;gap:8px}.curso h3{margin:0;font:700 18px "Space Grotesk",Inter,sans-serif}.curso p{margin:0;font-size:15px;color:var(--mute)}
+.msg{margin:0;font-size:15px;padding:10px 12px;border-radius:10px;background:#eef1ff}
+.msg.err{background:#fdeeee;color:#a32020}
+.curso{border:1.5px solid var(--line);border-radius:14px;padding:14px;display:grid;gap:8px}.curso h3{margin:0;font:700 18px 'Segoe UI',Arial,sans-serif}.curso p{margin:0;font-size:15px;color:var(--mute)}
 .note{font-size:13px;color:var(--mute);margin:0}
 button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-footer{color:var(--mute);font-size:14px}
+footer{color:#c9d5ee;font-size:14px;background:var(--deep)}
 footer a{color:inherit}
 </style>
 </head>
 <body>
 <header class="band">
+  <svg aria-hidden="true" class="wave" viewBox="0 0 1440 600" preserveAspectRatio="none" fill="none" stroke-width="1.3" style="opacity:.6"><g stroke="#9caaff" opacity=".27"><path d="M-30 65 C175 80 170 492 456 504 S754 700 900 630"/><path d="M-30 78 C175 97 170 499 456 512 S754 700 900 630"/><path d="M-30 91 C175 114 170 506 456 520 S754 700 900 630"/><path d="M-30 104 C175 131 170 513 456 528 S754 700 900 630"/><path d="M-30 117 C175 148 170 520 456 536 S754 700 900 630"/><path d="M-30 130 C175 165 170 527 456 544 S754 700 900 630"/><path d="M-30 143 C175 182 170 534 456 552 S754 700 900 630"/><path d="M-30 156 C175 199 170 541 456 560 S754 700 900 630"/><path d="M-30 169 C175 216 170 548 456 568 S754 700 900 630"/><path d="M-30 182 C175 233 170 555 456 576 S754 700 900 630"/><path d="M-30 195 C175 250 170 562 456 584 S754 700 900 630"/><path d="M-30 208 C175 267 170 569 456 592 S754 700 900 630"/><path d="M-30 221 C175 284 170 576 456 600 S754 700 900 630"/><path d="M-30 234 C175 301 170 583 456 608 S754 700 900 630"/><path d="M-30 247 C175 318 170 590 456 616 S754 700 900 630"/><path d="M-30 260 C175 335 170 597 456 624 S754 700 900 630"/><path d="M-30 273 C175 352 170 604 456 632 S754 700 900 630"/><path d="M-30 286 C175 369 170 611 456 640 S754 700 900 630"/><path d="M-30 299 C175 386 170 618 456 648 S754 700 900 630"/><path d="M-30 312 C175 403 170 625 456 656 S754 700 900 630"/><path d="M-30 325 C175 420 170 632 456 664 S754 700 900 630"/><path d="M-30 338 C175 437 170 639 456 672 S754 700 900 630"/><path d="M-30 351 C175 454 170 646 456 680 S754 700 900 630"/><path d="M-30 364 C175 471 170 653 456 688 S754 700 900 630"/><path d="M-30 377 C175 488 170 660 456 696 S754 700 900 630"/></g><g transform="translate(1440 0) scale(-1 1)" stroke="#82ffed" opacity=".23"><path d="M-30 65 C175 80 170 492 456 504 S754 700 900 630"/><path d="M-30 78 C175 97 170 499 456 512 S754 700 900 630"/><path d="M-30 91 C175 114 170 506 456 520 S754 700 900 630"/><path d="M-30 104 C175 131 170 513 456 528 S754 700 900 630"/><path d="M-30 117 C175 148 170 520 456 536 S754 700 900 630"/><path d="M-30 130 C175 165 170 527 456 544 S754 700 900 630"/><path d="M-30 143 C175 182 170 534 456 552 S754 700 900 630"/><path d="M-30 156 C175 199 170 541 456 560 S754 700 900 630"/><path d="M-30 169 C175 216 170 548 456 568 S754 700 900 630"/><path d="M-30 182 C175 233 170 555 456 576 S754 700 900 630"/><path d="M-30 195 C175 250 170 562 456 584 S754 700 900 630"/><path d="M-30 208 C175 267 170 569 456 592 S754 700 900 630"/><path d="M-30 221 C175 284 170 576 456 600 S754 700 900 630"/><path d="M-30 234 C175 301 170 583 456 608 S754 700 900 630"/><path d="M-30 247 C175 318 170 590 456 616 S754 700 900 630"/><path d="M-30 260 C175 335 170 597 456 624 S754 700 900 630"/><path d="M-30 273 C175 352 170 604 456 632 S754 700 900 630"/><path d="M-30 286 C175 369 170 611 456 640 S754 700 900 630"/><path d="M-30 299 C175 386 170 618 456 648 S754 700 900 630"/><path d="M-30 312 C175 403 170 625 456 656 S754 700 900 630"/><path d="M-30 325 C175 420 170 632 456 664 S754 700 900 630"/><path d="M-30 338 C175 437 170 639 456 672 S754 700 900 630"/><path d="M-30 351 C175 454 170 646 456 680 S754 700 900 630"/><path d="M-30 364 C175 471 170 653 456 688 S754 700 900 630"/><path d="M-30 377 C175 488 170 660 456 696 S754 700 900 630"/></g></svg>
   <div class="wrap hero">
     <div>
-      <a class="brand" href="/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l9 5v10l-9 5-9-5V7z" fill="none" stroke="#3d7bff" stroke-width="2" stroke-linejoin="round"/><path d="M3 7l9 5 9-5M12 12v10" fill="none" stroke="#9aa1ad" stroke-width="1.6"/></svg>K&amp;M 3D</a>
-      <h1>Cursos grátis de impressão 3D</h1>
+      <a class="brand" href="/" aria-label="K&amp;M 3D, início"><img src="/marca/KM3D-noite.svg" alt="K&amp;M 3D" width="150" height="25"></a>
+      <h1>Cursos grátis de <em>impressão 3D.</em></h1>
       <p class="lead">Pouca leitura e muito teste: cada aula traz poucas ideias, uma peça para fazer e o que observar nela. Um acesso só abre os dois cursos.</p>
       <ol class="steps"><li><b>1</b> Crie seu acesso</li><li><b>2</b> Escolha o curso</li><li><b>3</b> Comece pela Aula 1</li></ol>
       <ul class="topics">
@@ -102,7 +106,7 @@ footer a{color:inherit}
 </header>
 
 <footer class="band"><div class="wrap">
-  <p><b>K&amp;M 3D</b> · impressão 3D sob encomenda · <a href="/">ver o catálogo</a></p>
+  <p><b>K&amp;M 3D</b> · impressão 3D sob encomenda · <a href="/">voltar ao site</a></p>
 </div></footer>
 
 <script type="module">
@@ -192,7 +196,7 @@ async function abrirCurso(u, curso) {
     html = s.exists() ? s.data().html : null;
   } catch (e) { console.error(e); }
   if (!html) { $('carregando').hidden = true; history.replaceState(null, '', '/curso/'); escolher(u); msg('Esse curso está sendo atualizado. Volte em alguns minutos ou abra o outro.', true); return; }
-  const barra = `<div style="position:fixed;right:12px;bottom:12px;z-index:99;display:flex;gap:8px;align-items:center;font:13px Inter,system-ui,sans-serif;background:rgba(21,23,28,.92);color:#eceef2;padding:6px 6px 6px 12px;border-radius:99px;box-shadow:0 2px 10px rgba(0,0,0,.25)">${u.email.replace(/[<>&"]/g, '')}<a href="/curso/" style="color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:99px;padding:5px 12px;text-decoration:none;font-weight:600">Cursos</a><a href="/curso/?sair=1" style="color:#fff;background:#3d7bff;border-radius:99px;padding:6px 12px;text-decoration:none;font-weight:600">Sair</a></div>`;
+  const barra = `<div style="position:fixed;right:12px;bottom:12px;z-index:99;display:flex;gap:8px;align-items:center;font:13px 'Segoe UI',Arial,sans-serif;background:rgba(16,28,71,.94);color:#eceef2;padding:6px 6px 6px 12px;border-radius:99px;box-shadow:0 2px 10px rgba(0,0,0,.25)">${u.email.replace(/[<>&"]/g, '')}<a href="/curso/" style="color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:99px;padding:5px 12px;text-decoration:none;font-weight:600">Cursos</a><a href="/curso/?sair=1" style="color:#101c47;background:linear-gradient(105deg,#b3bbff,#80f8ec);border-radius:99px;padding:6px 12px;text-decoration:none;font-weight:600">Sair</a></div>`;
   html = html.replace(/<body([^>]*)>/i, m => m + barra);
   document.open(); document.write(html); document.close();
 }

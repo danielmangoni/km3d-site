@@ -3,150 +3,142 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>K&amp;M 3D – Catálogo</title>
+<meta name="theme-color" content="#101c47">
+<title>K&amp;M 3D • Impressão 3D sob medida</title>
 <meta name="description" content="K&amp;M 3D: peças e utilidades impressas em 3D. Veja o catálogo e faça seu pedido pelo WhatsApp.">
-<meta property="og:title" content="K&amp;M 3D – Catálogo">
+<meta property="og:title" content="K&amp;M 3D • Impressão 3D sob medida">
 <meta property="og:description" content="Peças e utilidades impressas em 3D. Peça pelo WhatsApp.">
 <meta property="og:url" content="https://km3d.com.br/">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-/* VOICE: balcão de farmácia, claro e direto; neutro com cara de novidade e tecnologia.
-   IDEA: a página se comporta como uma bandeja de peças recém-saídas da impressora, com etiqueta de preço.
-   PICTURE: cubo isométrico em wireframe sendo impresso camada a camada sobre a mesa; cada produto tem seu desenho em SVG.
-   COLOUR and TYPE: grafite #15171c e cinzas neutros, azul elétrico #3d7bff de acento; Space Grotesk + Inter.
-   LAYOUT: mobile primeiro, coluna única de cartões; barra fixa embaixo com o pedido para o WhatsApp. */
-:root{color-scheme:light dark;
---bg:light-dark(#f4f5f7,#0e1014);--card:light-dark(#ffffff,#171a20);--ink:light-dark(#111317,#eceef2);
---mute:light-dark(#5b616b,#9aa1ad);--deep:#15171c;--acc:#3d7bff;--line:light-dark(#e2e5ea,#272b33);--ok:#1fa855}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+/* Identidade K&M 3D (Projeto ID, 12/12/2026): marca Contínuo opção A, degradê #ABAFFF→#75FFF0 sobre marinho #101C47,
+   botão #B3BBFF→#80F8EC, fundo claro #F6F8FF, Segoe UI/Arial. Referência: Projeto ID/04 - Site/KM3D-Previa.html */
+:root{color-scheme:light;--navy:#101c47;--bg:#f6f8ff;--ink:#101c47;--mute:#516080;--card:#fff;--line:#d9e0f3;--acc:#2834da;--mint:#86f8ee;--grad:linear-gradient(105deg,#b3bbff,#80f8ec)}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;padding-bottom:110px}
-h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;line-height:1.1;margin:0;text-wrap:balance}
-.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
-.wrap{max-width:1080px;margin:0 auto}
-header{background:var(--deep) radial-gradient(circle at 1px 1px,rgba(255,255,255,.07) 1px,transparent 0) 0 0/22px 22px;color:#f1f3f6}
-.hero{display:grid;gap:18px;align-items:center}
-.brand{font:700 15px "Space Grotesk",sans-serif;letter-spacing:.02em;opacity:.85;display:flex;gap:8px;align-items:center}
-.brand svg{width:22px;height:22px}
-h1{font-size:clamp(30px,7vw,48px);margin:10px 0 10px}
-.lead{font-size:17px;max-width:34ch;color:#b9c0cb;margin:0}
-.steps{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0;padding:0;list-style:none}
-.steps li{background:rgba(255,255,255,.1);border-radius:99px;padding:6px 12px;font-size:14px}
-.steps b{color:var(--acc)}
-.pic{width:100%;max-width:420px;justify-self:center}
-@media(min-width:760px){.hero{grid-template-columns:1.1fr .9fr}}
-nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
-nav .wrap{display:flex;gap:8px;overflow-x:auto;padding:10px max(5vw,16px)}
-nav a{flex:none;text-decoration:none;color:var(--ink);border:1.5px solid var(--line);border-radius:99px;padding:8px 14px;font-weight:600;font-size:15px;min-height:40px;display:flex;align-items:center}
-nav a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,.send:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-section h2{font-size:clamp(24px,5vw,32px);margin-bottom:4px}
-section .sub{color:var(--mute);margin:0 0 18px}
-.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
-.card{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:grid}
-.card .bd{padding:14px 16px 16px}
-.thumb{aspect-ratio:4/3;background:light-dark(#eef0f3,#20242c);display:grid;place-items:center;position:relative}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Segoe UI',Arial,sans-serif;overflow-x:clip;padding-bottom:110px}
+h1,h2,h3{line-height:1.12;margin:0;letter-spacing:-.045em;text-wrap:balance}
+.wrap{width:min(1120px,90%);margin:auto;position:relative}
+header{position:relative;overflow:hidden;color:#fff;background:radial-gradient(ellipse at 51% 110%,#21407c55,transparent 65%),var(--navy)}
+.wave{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.top{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:23px 0;border-bottom:1px solid #ffffff21;font-size:15px;font-weight:600}
+.top img{display:block;width:150px;height:auto}
+.top div{display:flex;align-items:center;gap:35px}
+.top a{color:inherit;text-decoration:none}.top a:hover{color:var(--mint)}
+.outline{border:1px solid #9aebe980;padding:9px 20px;border-radius:40px;color:var(--mint)!important}
+.hero{text-align:center;padding:20px 0 65px}
+.brand{display:block;width:min(650px,100%);margin:0 auto -10px;background:none;border:0;padding:0;cursor:pointer}
+.brand svg{display:block;width:100%;height:auto;overflow:visible}
+h1{font-size:clamp(30px,3.6vw,55px);font-weight:650}
+h1 em{font-style:normal;color:#8ff5ef}
+.hero p{margin:17px auto 28px;color:#c9d5ee;font-size:18px;max-width:620px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:14px;border-radius:32px;padding:14px 25px;color:var(--navy);background:var(--grad);font-weight:700;text-decoration:none;transition:transform .2s;border:0;font-size:16px;cursor:pointer}
+.btn:hover{transform:translateY(-3px)}.btn svg{width:20px;height:20px}
+.replay{position:absolute;right:0;bottom:23px;color:#c6d3ee;font-size:14px;background:none;border:0;cursor:pointer;font-family:inherit}.replay:hover{color:#fff}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #2834da;outline-offset:3px}
+header a:focus-visible,header button:focus-visible,footer a:focus-visible{outline-color:var(--mint)}
+section{padding:64px 0}
+section h2{font-size:clamp(33px,3vw,46px)}
+.head{display:flex;align-items:center;justify-content:space-between;gap:24px;margin-bottom:30px}
+.head p,section .sub{color:var(--mute);max-width:435px;margin:0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:30px}
+.card{display:grid;align-content:start}
+.thumb{position:relative;overflow:hidden;border-radius:23px;background:#e1e7fa;aspect-ratio:4/3;display:grid;place-items:center}
 .thumb svg{width:40%;height:auto}
 .thumb img{width:100%;height:100%;object-fit:cover;display:block}
-.thumb .il{position:absolute;right:8px;bottom:8px;font-size:12px;background:rgba(0,0,0,.55);color:#fff;border-radius:6px;padding:2px 6px}
-.card h3{font-size:18px;margin:2px 0 4px}
-.card p{margin:0 0 10px;color:var(--mute);font-size:15px}
+.thumb .il{position:absolute;right:10px;bottom:10px;font-size:12px;background:rgba(16,28,71,.7);color:#fff;border-radius:6px;padding:2px 6px}
+.tag{position:absolute;top:18px;left:18px;background:var(--navy);color:#a2fff3;border-radius:30px;font-weight:600;font-size:13px;padding:7px 15px;z-index:1}
+.card h3{font-size:25px;margin:20px 0 10px}
+.card p{margin:0 0 12px;color:#52617c}
 .row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
-.price{font:700 20px "Space Grotesk",sans-serif;white-space:nowrap}
-.price small{font:500 13px Inter,sans-serif;color:var(--mute)}
-.qty{display:flex;align-items:center;border:1.5px solid var(--line);border-radius:12px;overflow:hidden}
+.price{font-weight:700;font-size:21px;white-space:nowrap}
+.qty{display:flex;align-items:center;border:1.5px solid var(--line);border-radius:30px;overflow:hidden;background:#fff}
 .qty button{width:44px;height:44px;border:0;background:transparent;color:var(--ink);font-size:22px;cursor:pointer}
 .qty output{width:30px;text-align:center;font-weight:600}
-.qty.on{border-color:var(--acc)}
-.add{height:44px;border:0;border-radius:12px;background:var(--acc);color:#fff;font-weight:600;font-size:15px;padding:0 16px;cursor:pointer}
-.ops{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,130px),1fr));gap:8px;margin:0 0 12px}.op{display:grid;gap:4px;font-size:13px;font-weight:600;color:var(--mute)}.op.wide{grid-column:1/-1}.op select,.op input{font:16px Inter,system-ui,sans-serif;padding:10px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);width:100%;min-height:44px}
-.soon .bd p{opacity:.9}
+.qty.on{border-color:#80f8ec}
+.add{height:44px;border:0;border-radius:30px;background:var(--grad);color:var(--navy);font-weight:700;font-size:15px;padding:0 20px;cursor:pointer}
+.ops{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,130px),1fr));gap:8px;margin:0 0 12px}.op{display:grid;gap:4px;font-size:13px;font-weight:600;color:var(--mute)}.op.wide{grid-column:1/-1}
+.op select,.op input{font:16px 'Segoe UI',Arial,sans-serif;padding:10px;border-radius:12px;border:1.5px solid var(--line);background:#fff;color:var(--ink);width:100%;min-height:44px}
 .gal{cursor:pointer;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;width:100%;height:100%;scrollbar-width:none}.gal::-webkit-scrollbar{display:none}.gal img{flex:0 0 100%;scroll-snap-align:start}
-.dots{position:absolute;left:0;right:0;bottom:10px;display:flex;justify-content:center;gap:6px;pointer-events:none}.dots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.6);box-shadow:0 0 0 1px rgba(0,0,0,.25)}.dots i.on{background:#3d7bff}.soon .tag{font-size:13px;font-weight:600;color:var(--acc)}
+.dots{position:absolute;bottom:15px;right:15px;display:flex;gap:6px;padding:8px 10px;background:#fff;border-radius:30px;pointer-events:none}.dots i{width:8px;height:8px;border-radius:50%;background:#c9d2ec}.dots i.on{background:var(--navy)}
+.course{display:flex;align-items:center;justify-content:space-between;gap:30px;border-radius:25px;background:linear-gradient(115deg,#d6d8ff,#bcf8f3);padding:50px;margin-bottom:62px}
+.course b{font-size:13px;letter-spacing:.12em}
+.course h2{margin:14px 0;font-size:36px}
+.course p{margin:0;color:#2c3a66;max-width:520px}
+.course .go{display:grid;gap:12px;flex:none}
+.course .btn{background:var(--navy);color:#fff;white-space:nowrap;justify-content:space-between}
+.course .btn small{font-weight:400;opacity:.75}
 form{display:grid;gap:12px;max-width:560px}
 label{font-weight:600;font-size:15px;display:grid;gap:6px}
-input,textarea,select{font:16px Inter,sans-serif;padding:12px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);width:100%}
+input,textarea,select{font:16px 'Segoe UI',Arial,sans-serif;padding:12px;border-radius:12px;border:1.5px solid var(--line);background:#fff;color:var(--ink);width:100%}
 textarea{min-height:84px;resize:vertical}
-.sum{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:14px}
+.sum{background:#fff;border:1px solid var(--line);border-radius:23px;padding:18px;margin-bottom:14px}
 .sum ul{list-style:none;margin:0;padding:0}
 .sum li{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px dashed var(--line)}
 .sum li span:last-child{white-space:nowrap}
-.sum .tot{display:flex;justify-content:space-between;font:700 18px "Space Grotesk",sans-serif;padding-top:10px}
+.sum .tot{display:flex;justify-content:space-between;font-weight:700;font-size:18px;padding-top:10px}
 .empty{color:var(--mute);margin:0}
 .note{font-size:14px;color:var(--mute)}
-.bar{position:fixed;left:0;right:0;bottom:0;z-index:9;background:var(--deep);color:#fff;padding:10px max(4vw,12px) calc(10px + env(safe-area-inset-bottom));display:flex;gap:12px;align-items:center;justify-content:space-between;box-shadow:0 -6px 20px rgba(0,0,0,.18)}
-.bar .info{font-size:14px;line-height:1.3}.bar .info b{font:700 18px "Space Grotesk",sans-serif;display:block}
-.send{display:flex;align-items:center;gap:8px;background:var(--ok);color:#fff;text-decoration:none;font-weight:700;border-radius:14px;padding:0 18px;min-height:48px;white-space:nowrap}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:9;background:var(--navy);color:#fff;padding:10px max(4vw,12px) calc(10px + env(safe-area-inset-bottom));display:flex;gap:12px;align-items:center;justify-content:space-between;box-shadow:0 -6px 20px rgba(16,28,71,.25)}
+.bar .info{font-size:14px;line-height:1.3}.bar .info b{font-size:18px;display:block}
+.send{display:flex;align-items:center;gap:8px;background:var(--grad);color:var(--navy);text-decoration:none;font-weight:700;border-radius:30px;padding:0 20px;min-height:48px;white-space:nowrap}
 .send[aria-disabled=true]{opacity:.45;pointer-events:none}
 .send svg{width:22px;height:22px}
-footer{color:var(--mute);font-size:14px}
-footer p{margin:0 0 6px}
-@keyframes lay{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
-.layer{animation:lay .6s ease-out both}
-@media(prefers-reduced-motion:reduce){.layer{animation:none}}
+footer{background:var(--navy);color:#c9d5ee;font-size:15px}
+footer .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:39px 0}
+footer img{display:block;width:150px;height:auto}
+footer a{color:inherit;text-decoration:none}footer a:hover{color:var(--mint)}
+@media(max-width:740px){.top div{gap:15px}.top img{width:104px}.top{font-size:13px;padding:20px 0}.top .outline{display:none}.brand{margin:10px auto 3px}.hero{padding-bottom:37px}.hero p{font-size:16px;margin:15px auto 23px}.replay{position:static;display:block;margin:21px auto 0}.grid{grid-template-columns:1fr}.head,.course,footer .wrap{flex-direction:column;align-items:start;gap:15px}.wave{opacity:.48}section{padding:36px 0}.course{padding:28px;margin-bottom:35px}.course h2{font-size:29px}.course .go{width:100%}.head{margin-bottom:22px}.hero h1{max-width:410px;margin:auto}.card h3{font-size:23px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
 </style>
 </head>
 <body>
-<header class="band">
-  <div class="wrap hero">
-    <div>
-      <div class="brand"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l9 5v10l-9 5-9-5V7z" fill="none" stroke="#3d7bff" stroke-width="2" stroke-linejoin="round"/><path d="M3 7l9 5 9-5M12 12v10" fill="none" stroke="#9aa1ad" stroke-width="1.6"/></svg>K&amp;M 3D</div>
-      <h1>Pequenas soluções impressas em 3D, feitas aqui perto</h1>
-      <p class="lead">Escolha o que quiser, monte o pedido e envie pelo WhatsApp. Você retira aqui no balcão.</p>
-      <ol class="steps">
-        <li><b>1</b> Escolha</li><li><b>2</b> Envie no WhatsApp</li><li><b>3</b> Retire no balcão</li>
-      </ol>
+<header>
+  <svg aria-hidden="true" class="wave" viewBox="0 0 1440 600" preserveAspectRatio="none" fill="none" stroke-width="1.3"><g stroke="#9caaff" opacity=".27"><path d="M-30 65 C175 80 170 492 456 504 S754 700 900 630"/><path d="M-30 78 C175 97 170 499 456 512 S754 700 900 630"/><path d="M-30 91 C175 114 170 506 456 520 S754 700 900 630"/><path d="M-30 104 C175 131 170 513 456 528 S754 700 900 630"/><path d="M-30 117 C175 148 170 520 456 536 S754 700 900 630"/><path d="M-30 130 C175 165 170 527 456 544 S754 700 900 630"/><path d="M-30 143 C175 182 170 534 456 552 S754 700 900 630"/><path d="M-30 156 C175 199 170 541 456 560 S754 700 900 630"/><path d="M-30 169 C175 216 170 548 456 568 S754 700 900 630"/><path d="M-30 182 C175 233 170 555 456 576 S754 700 900 630"/><path d="M-30 195 C175 250 170 562 456 584 S754 700 900 630"/><path d="M-30 208 C175 267 170 569 456 592 S754 700 900 630"/><path d="M-30 221 C175 284 170 576 456 600 S754 700 900 630"/><path d="M-30 234 C175 301 170 583 456 608 S754 700 900 630"/><path d="M-30 247 C175 318 170 590 456 616 S754 700 900 630"/><path d="M-30 260 C175 335 170 597 456 624 S754 700 900 630"/><path d="M-30 273 C175 352 170 604 456 632 S754 700 900 630"/><path d="M-30 286 C175 369 170 611 456 640 S754 700 900 630"/><path d="M-30 299 C175 386 170 618 456 648 S754 700 900 630"/><path d="M-30 312 C175 403 170 625 456 656 S754 700 900 630"/><path d="M-30 325 C175 420 170 632 456 664 S754 700 900 630"/><path d="M-30 338 C175 437 170 639 456 672 S754 700 900 630"/><path d="M-30 351 C175 454 170 646 456 680 S754 700 900 630"/><path d="M-30 364 C175 471 170 653 456 688 S754 700 900 630"/><path d="M-30 377 C175 488 170 660 456 696 S754 700 900 630"/></g><g transform="translate(1440 0) scale(-1 1)" stroke="#82ffed" opacity=".23"><path d="M-30 65 C175 80 170 492 456 504 S754 700 900 630"/><path d="M-30 78 C175 97 170 499 456 512 S754 700 900 630"/><path d="M-30 91 C175 114 170 506 456 520 S754 700 900 630"/><path d="M-30 104 C175 131 170 513 456 528 S754 700 900 630"/><path d="M-30 117 C175 148 170 520 456 536 S754 700 900 630"/><path d="M-30 130 C175 165 170 527 456 544 S754 700 900 630"/><path d="M-30 143 C175 182 170 534 456 552 S754 700 900 630"/><path d="M-30 156 C175 199 170 541 456 560 S754 700 900 630"/><path d="M-30 169 C175 216 170 548 456 568 S754 700 900 630"/><path d="M-30 182 C175 233 170 555 456 576 S754 700 900 630"/><path d="M-30 195 C175 250 170 562 456 584 S754 700 900 630"/><path d="M-30 208 C175 267 170 569 456 592 S754 700 900 630"/><path d="M-30 221 C175 284 170 576 456 600 S754 700 900 630"/><path d="M-30 234 C175 301 170 583 456 608 S754 700 900 630"/><path d="M-30 247 C175 318 170 590 456 616 S754 700 900 630"/><path d="M-30 260 C175 335 170 597 456 624 S754 700 900 630"/><path d="M-30 273 C175 352 170 604 456 632 S754 700 900 630"/><path d="M-30 286 C175 369 170 611 456 640 S754 700 900 630"/><path d="M-30 299 C175 386 170 618 456 648 S754 700 900 630"/><path d="M-30 312 C175 403 170 625 456 656 S754 700 900 630"/><path d="M-30 325 C175 420 170 632 456 664 S754 700 900 630"/><path d="M-30 338 C175 437 170 639 456 672 S754 700 900 630"/><path d="M-30 351 C175 454 170 646 456 680 S754 700 900 630"/><path d="M-30 364 C175 471 170 653 456 688 S754 700 900 630"/><path d="M-30 377 C175 488 170 660 456 696 S754 700 900 630"/></g></svg>
+  <div class="wrap">
+    <div class="top">
+      <a href="/" aria-label="K&amp;M 3D, início"><img src="marca/KM3D-noite.svg" alt="K&amp;M 3D" width="150" height="25"></a>
+      <div><a href="#produtos">Produtos</a><a href="#pedido" id="nav-pedido">Meu pedido</a><a href="#cursos">Cursos grátis</a><a class="outline" href="https://wa.me/5551997784222?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20K%26M%203D." target="_blank" rel="noopener">WhatsApp ↗</a></div>
     </div>
-    <svg class="pic" viewBox="0 0 400 280" role="img" aria-label="Peça em 3D sendo impressa camada a camada">
-      <defs><linearGradient id="g1" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#3d7bff" stop-opacity=".35"/><stop offset="1" stop-color="#3d7bff" stop-opacity="0"/></linearGradient></defs>
-      <path d="M200 270L40 190l160-80 160 80z" fill="#1d2027" stroke="#2c313a"/>
-      <g stroke="#2c313a" stroke-width="1"><path d="M72 174l160 80"/><path d="M328 174l-160 80"/><path d="M104 158l160 80"/><path d="M296 158l-160 80"/><path d="M136 142l160 80"/><path d="M264 142l-160 80"/><path d="M168 126l160 80"/><path d="M232 126l-160 80"/></g>
-      <path d="M200 232l-80-40 80-40 80 40z" fill="url(#g1)"/>
-      <g><g class="layer" style="animation-delay:0.00s"><path d="M120 180l80 40v12l-80-40z" fill="#2f62d9"/><path d="M200 220l80-40v12l-80 40z" fill="#3d7bff"/><path d="M120 180l80-40 80 40-80 40z" fill="#6f9bff"/></g><g class="layer" style="animation-delay:0.15s"><path d="M120 168l80 40v12l-80-40z" fill="#3a6ee0"/><path d="M200 208l80-40v12l-80 40z" fill="#4a86ff"/><path d="M120 168l80-40 80 40-80 40z" fill="#7aa4ff"/></g><g class="layer" style="animation-delay:0.30s"><path d="M120 156l80 40v12l-80-40z" fill="#4a7ae6"/><path d="M200 196l80-40v12l-80 40z" fill="#5b8fff"/><path d="M120 156l80-40 80 40-80 40z" fill="#8cb0ff"/></g><g class="layer" style="animation-delay:0.45s"><path d="M120 144l80 40v12l-80-40z" fill="#8b93a0"/><path d="M200 184l80-40v12l-80 40z" fill="#b3bac5"/><path d="M120 144l80-40 80 40-80 40z" fill="#d3d8df"/></g><g class="layer" style="animation-delay:0.60s"><path d="M120 132l80 40v12l-80-40z" fill="#a9b0bb"/><path d="M200 172l80-40v12l-80 40z" fill="#d0d5dc"/><path d="M120 132l80-40 80 40-80 40z" fill="#eef0f3"/></g>
-        <path d="M120 132v-60l80-40 80 40v60M200 172v-60M120 72l80 40 80-40" fill="none" stroke="#9aa1ad" stroke-width="1.2" stroke-dasharray="4 5" opacity=".7"/>
-      </g>
-      <path d="M190 4h20v18l-10 12-10-12z" fill="#e6e9ee"/><path d="M200 34v34" stroke="#3d7bff" stroke-width="2" stroke-dasharray="2 4"/>
-      <circle cx="200" cy="72" r="4" fill="#3d7bff"/>
-    </svg>
+    <div class="hero">
+      <button type="button" class="brand" id="brand" aria-label="K&amp;M 3D (rever animação)"><svg id="mark" xmlns="http://www.w3.org/2000/svg" viewBox="15 540 1360 476" role="img" aria-label="K&amp;M 3D"><title>K&amp;M 3D</title><defs><linearGradient id="kmA" gradientUnits="userSpaceOnUse" x1="98" y1="805" x2="1292" y2="985"><stop stop-color="#ABAFFF"/><stop offset="1" stop-color="#75FFF0"/></linearGradient><mask id="kmM" maskUnits="userSpaceOnUse" x="50" y="750" width="950" height="300"><path d="M129 956V837" stroke="white" stroke-width="68" fill="none" stroke-linecap="round" stroke-dasharray="120 219" stroke-dashoffset="120" visibility="hidden"><set attributeName="visibility" to="visible" begin="0.224s" fill="freeze"/><animate attributeName="stroke-dashoffset" begin="0.224s" dur="0.472s" values="119.05;117.5945;116.0854;114.5244;112.9135;111.2544;109.549;107.7993;106.0069;104.1738;102.3019;100.3929;98.4487;96.4712;94.4623;92.4237;90.3574;88.2652;86.1489;84.0104;81.8515;79.6741;77.48;75.2712;73.0494;70.8164;68.5743;66.3247;64.0695;61.8107;59.55;57.2893;55.0305;52.7753;50.5257;48.2836;46.0506;43.8288;41.62;39.4259;37.2485;35.0896;32.9511;30.8348;28.7426;26.6762;24.6377;22.6288;20.6513;18.7071;16.7981;14.9262;13.0931;11.3007;9.551;7.8456;6.1865;4.5756;3.0146;1.5055;0.05" fill="freeze"/></path><path d="M324 827H305Q298 827 288 833L173 898L288 960Q296 964 313 964H326" stroke="white" stroke-width="66" fill="none" stroke-linecap="round" stroke-dasharray="339.5009765625 438.5009765625" stroke-dashoffset="339.5009765625" visibility="hidden"><set attributeName="visibility" to="visible" begin="0.936s" fill="freeze"/><animate attributeName="stroke-dashoffset" begin="0.936s" dur="0.656s" values="338.551;334.4109;330.118;325.6778;321.0954;316.376;311.5251;306.5477;301.4493;296.235;290.9101;285.4799;279.9497;274.3247;268.6102;262.8114;256.9336;250.9822;244.9622;238.8791;232.7381;226.5444;220.3033;214.0201;207.7;201.3484;194.9704;188.5713;182.1565;175.7311;169.3005;162.8698;156.4445;150.0296;143.6306;137.2526;130.9009;124.5809;118.2977;112.0566;105.8629;99.7219;93.6388;87.6188;81.6673;75.7896;69.9908;64.2763;58.6513;53.1211;47.6909;42.366;37.1517;32.0533;27.0759;22.2249;17.5056;12.9232;8.4829;4.1901;0.05" fill="freeze"/></path><path d="M352 945Q366 963 397 963H482L496 928L408 880C382 861 383 829 418 829H523C563 829 565 890 523 890H405Q360 890 360 928Q360 963 399 963H480L498 936L550 958Q567 964 593 962" stroke="white" stroke-width="77" fill="none" stroke-linecap="round" stroke-dasharray="1010.9550170898438 1109.9550170898438" stroke-dashoffset="1010.9550170898438" visibility="hidden"><set attributeName="visibility" to="visible" begin="1.632s" fill="freeze"/><animate attributeName="stroke-dashoffset" begin="1.632s" dur="1.104s" values="1010.005;997.6525;984.8444;971.5964;957.9243;943.8436;929.3702;914.5198;899.308;883.7505;867.8632;851.6617;835.1616;818.3788;801.3289;784.0276;766.4906;748.7338;730.7727;712.623;694.3006;675.821;657.2;638.4534;619.5968;600.6459;581.6165;562.5242;543.3849;524.214;505.0275;485.841;466.6702;447.5308;428.4385;409.4091;390.4582;371.6016;352.855;334.234;315.7545;297.432;279.2824;261.3212;243.5644;226.0274;208.7262;191.6762;174.8934;158.3934;142.1918;126.3045;110.7471;95.5353;80.6848;66.2114;52.1308;38.4586;25.2106;12.4025;0.05" fill="freeze"/></path><path d="M593 962Q618 962 631 928L653 858C669 819 720 818 733 859L756 930C765 970 809 968 818 936L841 862C858 816 923 826 923 882V956" stroke="white" stroke-width="72" fill="none" stroke-linecap="round" stroke-dasharray="675.6114501953125 774.6114501953125" stroke-dashoffset="675.6114501953125" visibility="hidden"><set attributeName="visibility" to="visible" begin="2.744s" fill="freeze"/><animate attributeName="stroke-dashoffset" begin="2.744s" dur="1.152s" values="674.6615;666.4105;657.8551;649.006;639.8735;630.4682;620.8005;610.8809;600.72;590.3283;579.7161;568.8941;557.8727;546.6624;535.2737;523.7171;512.0031;500.1422;488.1449;476.0216;463.7829;451.4393;439.0012;426.4791;413.8836;401.2252;388.5143;375.7614;362.977;350.1716;337.3557;324.5399;311.7345;298.9501;286.1972;273.4863;260.8278;248.2323;235.7103;223.2722;210.9285;198.6898;186.5666;174.5692;162.7083;150.9943;139.4377;128.049;116.8387;105.8173;94.9953;84.3832;73.9914;63.8305;53.911;44.2433;34.838;25.7055;16.8563;8.301;0.05" fill="freeze"/></path><rect x="80" y="790" width="900" height="220" fill="white" visibility="hidden"><set attributeName="visibility" to="visible" begin="3.896s" fill="freeze"/></rect></mask></defs><g><animateTransform attributeName="transform" type="translate" from="0 0" to="0 -118" begin="3.96s" dur="0.616s" calcMode="spline" keySplines=".4 0 .2 1" fill="freeze"/><g mask="url(#kmM)"><path d="M98 837C98 797 159 797 159 837V864C159 879 173 881 188 872L280 816C292 809 299 807 318 807H325C354 807 354 843 329 849L246 891C240 894 240 902 247 905L302 933C315 939 326 941 334 940C332 910 351 886 385 884C347 859 370 807 414 807H531C599 807 599 900 531 900H487L553 933C577 944 596 941 603 921L625 857C648 788 737 787 758 849L778 914C781 924 793 924 796 914L818 849C842 779 952 794 952 885V956C952 994 894 994 894 956V883C894 859 871 855 864 877L838 951C822 997 750 997 734 947L711 875C706 858 686 858 680 875L654 948C644 976 622 985 594 985C559 985 545 981 517 963C511 977 497 985 480 985H389C367 985 354 977 345 966C341 979 332 985 316 985H300C285 985 276 982 262 973L185 923C173 915 159 919 159 931V956C159 994 98 994 98 956Z
+M429 870H523C539 870 539 846 523 846H426C411 846 410 861 421 866Z M431 911H405C383 911 383 942 405 942H482Z
+" fill="url(#kmA)"/></g><g transform="translate(1142 896)"><animateTransform attributeName="transform" type="translate" dur="4.576s" keyTimes="0;0.0041;0.0082;0.0122;0.0163;0.0204;0.0245;0.0286;0.0326;0.0367;0.0408;0.0449;0.049;0.0507;0.0524;0.0541;0.0558;0.0575;0.0593;0.061;0.0627;0.0644;0.0661;0.0679;0.0696;0.0713;0.073;0.0747;0.0765;0.0782;0.0799;0.0816;0.0833;0.0851;0.0868;0.0885;0.0902;0.0919;0.0936;0.0954;0.0971;0.0988;0.1005;0.1022;0.104;0.1057;0.1074;0.1091;0.1108;0.1126;0.1143;0.116;0.1177;0.1194;0.1212;0.1229;0.1246;0.1263;0.128;0.1297;0.1315;0.1332;0.1349;0.1366;0.1383;0.1401;0.1418;0.1435;0.1452;0.1469;0.1487;0.1504;0.1521;0.1565;0.1608;0.1652;0.1696;0.174;0.1783;0.1827;0.1871;0.1914;0.1958;0.2002;0.2045;0.2069;0.2093;0.2117;0.2141;0.2165;0.2189;0.2213;0.2237;0.226;0.2284;0.2308;0.2332;0.2356;0.238;0.2404;0.2428;0.2452;0.2476;0.2499;0.2523;0.2547;0.2571;0.2595;0.2619;0.2643;0.2667;0.2691;0.2714;0.2738;0.2762;0.2786;0.281;0.2834;0.2858;0.2882;0.2906;0.2929;0.2953;0.2977;0.3001;0.3025;0.3049;0.3073;0.3097;0.3121;0.3145;0.3168;0.3192;0.3216;0.324;0.3264;0.3288;0.3312;0.3336;0.336;0.3383;0.3407;0.3431;0.3455;0.3479;0.3486;0.3494;0.3501;0.3508;0.3515;0.3523;0.353;0.3537;0.3545;0.3552;0.3559;0.3566;0.3607;0.3647;0.3687;0.3727;0.3767;0.3808;0.3848;0.3888;0.3928;0.3969;0.4009;0.4049;0.4089;0.4129;0.417;0.421;0.425;0.429;0.433;0.4371;0.4411;0.4451;0.4491;0.4531;0.4572;0.4612;0.4652;0.4692;0.4733;0.4773;0.4813;0.4853;0.4893;0.4934;0.4974;0.5014;0.5054;0.5094;0.5135;0.5175;0.5215;0.5255;0.5295;0.5336;0.5376;0.5416;0.5456;0.5497;0.5537;0.5577;0.5617;0.5657;0.5698;0.5738;0.5778;0.5818;0.5858;0.5899;0.5939;0.5979;0.598;0.5982;0.5983;0.5985;0.5986;0.5988;0.5989;0.5991;0.5992;0.5994;0.5995;0.5997;0.6038;0.608;0.6122;0.6164;0.6206;0.6248;0.629;0.6332;0.6374;0.6416;0.6458;0.65;0.6542;0.6584;0.6626;0.6668;0.671;0.6752;0.6794;0.6836;0.6878;0.692;0.6962;0.7003;0.7045;0.7087;0.7129;0.7171;0.7213;0.7255;0.7297;0.7339;0.7381;0.7423;0.7465;0.7507;0.7549;0.7591;0.7633;0.7675;0.7717;0.7759;0.7801;0.7843;0.7885;0.7927;0.7969;0.801;0.8052;0.8094;0.8136;0.8178;0.822;0.8262;0.8304;0.8346;0.8388;0.843;0.8472;0.8514;0.8548;0.8582;0.8615;0.8649;0.8683;0.8717;0.875;0.8784;0.8818;0.8852;0.8885;0.8919;0.8953;0.8987;0.9021;0.9054;0.9088;0.9122;0.9156;0.9189;0.9223;0.9257;0.9291;0.9325;0.9358;0.9392;0.9426;0.946;0.9493;0.9527;0.9561;0.9595;0.9628;0.9662;0.9696;0.973;0.9764;0.9797;0.9831;0.9865;0.9899;0.9932;0.9966;1" values="129 846;129 842.8881;129 840.9259;129 840.163;129 840.6164;129 842.2571;129 845;129 848.6969;129 853.1349;129 858.038;129 863.0741;129 867.865;129 872;129 870.5445;129 869.0354;129 867.4744;129 865.8635;129 864.2044;129 862.499;129 860.7492;129 858.9569;129 857.1238;129 855.2518;129 853.3429;129 851.3987;129 849.4213;129 847.4123;129 845.3738;129 843.3074;129 841.2152;129 839.0989;129 836.9604;129 834.8015;129 832.6241;129 830.43;129 828.2212;129 825.9993;129 823.7665;129 821.5243;129 819.2747;129 817.0195;129 814.7607;129 812.5;129 810.2393;129 807.9805;129 805.7253;129 803.4757;129 801.2335;129 799.0007;129 796.7788;129 794.57;129 792.3759;129 790.1985;129 788.0396;129 785.9011;129 783.7848;129 781.6926;129 779.6262;129 777.5877;129 775.5787;129 773.6013;129 771.6571;129 769.7482;129 767.8762;129 766.0431;129 764.2508;129 762.501;129 760.7956;129 759.1365;129 757.5256;129 755.9646;129 754.4555;129 753;132.8368 749.1798;143.4444 745.2593;159.4688 741.538;179.5556 738.2831;202.3507 735.7155;226.5 734;250.6493 733.2386;273.4444 733.4682;293.5313 734.663;309.5556 736.7407;320.1632 739.5733;324 743;319.8599 743;315.5671 743;311.1268 743;306.5446 743.0079;301.8513 743.343;297.1619 744.5346;292.5982 746.5099;288.1159 748.9342;283.5767 751.5001;278.941 754.1203;274.2137 756.7922;269.3993 759.5134;264.5024 762.2813;259.5275 765.0931;254.4793 767.9465;249.3624 770.8386;244.1812 773.7671;238.9405 776.7293;233.6448 779.7225;228.2986 782.7443;222.9066 785.7919;217.4734 788.8629;212.0034 791.9546;206.5014 795.0644;200.9719 798.1898;195.4195 801.3281;189.8487 804.4768;184.2642 807.6333;178.6705 810.7949;173.0722 813.9592;178.5874 817.0123;184.2432 820.0616;189.8897 823.1057;195.5223 826.1424;201.1364 829.1692;206.7272 832.1834;212.2903 835.1826;217.821 838.1643;223.3145 841.1261;228.7664 844.0653;234.1719 846.9796;239.5264 849.8664;244.8253 852.7232;250.0639 855.5475;255.2376 858.3368;260.3419 861.0887;265.3719 863.8005;270.3232 866.4699;275.191 869.0943;279.9708 871.6712;284.6579 874.1982;289.2901 876.5853;294.1377 878.1387;299.0143 879.1158;303.8352 879.6424;308.5455 879.919;313.1268 879.9984;317.5671 880;321.8599 880;326 880;326.5116 876.0027;327.9259 871.5926;330.0625 867.1318;332.7407 862.9497;335.7801 859.33;339 856.5;342.2199 854.624;345.2593 853.8016;347.9375 854.0693;350.0741 855.4074;351.4884 857.7504;352 861;361.0218 869.3156;372.3749 875.0455;385.1936 878.1565;398.8167 879;412.8973 879;427.3707 879;442.2212 879;457.433 879;472.9904 879;484.5543 872.6142;490.5714 857.5714;493.257 843.4904;479.6132 835.0617;464.6452 826.8973;449.4564 818.6126;434.0608 810.215;418.4722 801.7121;403.4803 792.0103;392.8955 777.5949;391.3823 760.0992;403.6238 747.4679;421.9394 745.0191;440.6854 745;459.542 745;478.4928 745;497.5223 745;516.6145 745.0015;535.3359 747.5647;549.4147 759.8326;553.6841 778.2362;546.7527 795.7458;530.5508 805.0175;511.5272 806;492.4349 806;473.4055 806;454.4546 806;435.598 806;416.8514 806;398.2379 806.2753;380.3295 810.3292;366.3886 821.5104;360.4962 838.2911;361.59 856.0493;370.7237 870.8361;386.5404 877.6803;403.7252 879;420.7752 879;437.558 879;454.0581 879;470.2596 879;483.4097 873.8854;492.0394 860.9408;502.287 854.3198;515.79 859.5265;529.1196 865.166;542.0873 870.6524;554.8779 875.3956;567.888 877.7382;580.6615 878.4342;593 878;593 874.3765;593 871;593 868.1005;593 865.8756;593 864.477;593 864;593 864.477;593 865.8756;593 868.1005;593 871;593 874.3765;593 878;601.1344 876.8911;608.9872 873.658;616.0435 868.4046;621.9562 861.4865;626.7595 853.4169;630.756 844.623;633.7735 835.1752;636.82 825.4818;639.9357 815.5681;643.1175 805.4442;646.3623 795.12;649.6668 784.6057;653.05 773.9191;658.5298 763.9739;666.1744 755.3849;675.8261 748.8487;687.0535 745.1841;698.9752 744.9275;710.5376 748.2403;720.6316 754.9964;728.3445 764.5525;733.2856 775.9308;737.1588 787.8382;741.0405 799.8207;744.9416 811.863;748.8588 823.9553;752.7889 836.0875;756.6336 848.2758;761.5187 860.049;769.8553 869.678;781.3228 875.1525;793.9856 875.3018;805.5262 870.1769;814.0199 860.8695;818.8741 849.1965;822.6287 837.1078;826.3671 825.0798;830.0837 813.122;833.7754 801.2444;837.439 789.457;841.2111 777.8199;846.7088 767.0853;854.6845 758.2093;864.7731 752.0795;876.0742 749.2748;887.5427 749.716;898.334 753.1827;907.5117 759.5344;914.6477 767.8493;919.5444 777.4584;922.1195 787.7226;922.9991 798.0586;923 808.2195;923 818.139;923 827.8067;923 837.212;923 846.3445;923 855.1937;923 863.749;923 872;923.3342 871.677;924.3163 870.7281;925.9154 869.1838;928.1007 867.0761;930.8413 864.4408;934.1063 861.3185;937.865 857.7569;942.0864 853.8124;946.7397 849.5512;951.7941 845.0497;957.2188 840.3952;962.9827 835.6848;969.0552 831.0237;975.4053 826.5234;982.0023 822.2986;988.8152 818.4636;995.8132 815.1284;1002.9654 812.3946;1010.2411 810.3517;1017.6093 809.0727;1025.0392 808.6115;1032.5 809;1039.9608 810.2468;1047.3907 812.3364;1054.7589 815.2304;1062.0346 818.8679;1069.1868 823.1693;1076.1848 828.0383;1082.9977 833.3666;1089.5947 839.0373;1095.9448 844.9294;1102.0173 850.9215;1107.7813 856.8952;1113.2059 862.7387;1118.2603 868.3479;1122.9136 873.6291;1127.135 878.4988;1130.8937 882.8842;1134.1587 886.7221;1136.8993 889.9582;1139.0846 892.5448;1140.6837 894.4396;1141.6658 895.6038;1142 896" fill="freeze"/><g fill="#7CEDEB"><path d="M-19 55H19L7 73H-7Z M-6 76H6L3 84H-3Z"/><animateTransform attributeName="transform" type="scale" begin="3.896s" dur="0.176s" from="1 1" to="1 0" fill="freeze"/></g><g><animateTransform attributeName="transform" type="scale" dur="4.576s" keyTimes="0;0.0041;0.0082;0.0122;0.0163;0.0204;0.0245;0.0286;0.0326;0.0367;0.0408;0.0449;0.049;0.0507;0.0524;0.0541;0.0558;0.0575;0.0593;0.061;0.0627;0.0644;0.0661;0.0679;0.0696;0.0713;0.073;0.0747;0.0765;0.0782;0.0799;0.0816;0.0833;0.0851;0.0868;0.0885;0.0902;0.0919;0.0936;0.0954;0.0971;0.0988;0.1005;0.1022;0.104;0.1057;0.1074;0.1091;0.1108;0.1126;0.1143;0.116;0.1177;0.1194;0.1212;0.1229;0.1246;0.1263;0.128;0.1297;0.1315;0.1332;0.1349;0.1366;0.1383;0.1401;0.1418;0.1435;0.1452;0.1469;0.1487;0.1504;0.1521;0.1565;0.1608;0.1652;0.1696;0.174;0.1783;0.1827;0.1871;0.1914;0.1958;0.2002;0.2045;0.2069;0.2093;0.2117;0.2141;0.2165;0.2189;0.2213;0.2237;0.226;0.2284;0.2308;0.2332;0.2356;0.238;0.2404;0.2428;0.2452;0.2476;0.2499;0.2523;0.2547;0.2571;0.2595;0.2619;0.2643;0.2667;0.2691;0.2714;0.2738;0.2762;0.2786;0.281;0.2834;0.2858;0.2882;0.2906;0.2929;0.2953;0.2977;0.3001;0.3025;0.3049;0.3073;0.3097;0.3121;0.3145;0.3168;0.3192;0.3216;0.324;0.3264;0.3288;0.3312;0.3336;0.336;0.3383;0.3407;0.3431;0.3455;0.3479;0.3486;0.3494;0.3501;0.3508;0.3515;0.3523;0.353;0.3537;0.3545;0.3552;0.3559;0.3566;0.3607;0.3647;0.3687;0.3727;0.3767;0.3808;0.3848;0.3888;0.3928;0.3969;0.4009;0.4049;0.4089;0.4129;0.417;0.421;0.425;0.429;0.433;0.4371;0.4411;0.4451;0.4491;0.4531;0.4572;0.4612;0.4652;0.4692;0.4733;0.4773;0.4813;0.4853;0.4893;0.4934;0.4974;0.5014;0.5054;0.5094;0.5135;0.5175;0.5215;0.5255;0.5295;0.5336;0.5376;0.5416;0.5456;0.5497;0.5537;0.5577;0.5617;0.5657;0.5698;0.5738;0.5778;0.5818;0.5858;0.5899;0.5939;0.5979;0.598;0.5982;0.5983;0.5985;0.5986;0.5988;0.5989;0.5991;0.5992;0.5994;0.5995;0.5997;0.6038;0.608;0.6122;0.6164;0.6206;0.6248;0.629;0.6332;0.6374;0.6416;0.6458;0.65;0.6542;0.6584;0.6626;0.6668;0.671;0.6752;0.6794;0.6836;0.6878;0.692;0.6962;0.7003;0.7045;0.7087;0.7129;0.7171;0.7213;0.7255;0.7297;0.7339;0.7381;0.7423;0.7465;0.7507;0.7549;0.7591;0.7633;0.7675;0.7717;0.7759;0.7801;0.7843;0.7885;0.7927;0.7969;0.801;0.8052;0.8094;0.8136;0.8178;0.822;0.8262;0.8304;0.8346;0.8388;0.843;0.8472;0.8514;0.8548;0.8582;0.8615;0.8649;0.8683;0.8717;0.875;0.8784;0.8818;0.8852;0.8885;0.8919;0.8953;0.8987;0.9021;0.9054;0.9088;0.9122;0.9156;0.9189;0.9223;0.9257;0.9291;0.9325;0.9358;0.9392;0.9426;0.946;0.9493;0.9527;0.9561;0.9595;0.9628;0.9662;0.9696;0.973;0.9764;0.9797;0.9831;0.9865;0.9899;0.9932;0.9966;1" values="0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.33;0.331;0.334;0.3389;0.3456;0.354;0.364;0.3755;0.3884;0.4026;0.4181;0.4347;0.4523;0.4709;0.4903;0.5105;0.5314;0.5528;0.5746;0.5969;0.6194;0.6422;0.665;0.6878;0.7106;0.7331;0.7554;0.7772;0.7986;0.8195;0.8397;0.8591;0.8777;0.8953;0.9119;0.9274;0.9416;0.9545;0.966;0.976;0.9844;0.9911;0.996;0.999;1" fill="freeze"/><g transform="rotate(90)"><animateTransform attributeName="transform" type="rotate" from="90" to="0" begin="3.952s" dur="0.576s" calcMode="spline" keySplines=".4 0 .2 1" fill="freeze"/><path stroke="#101C47" stroke-width="16" paint-order="stroke" transform="translate(-1142 -896)" fill="url(#kmA)" d="M1009 838H1098C1130 838 1140 880 1114 894C1143 910 1128 954 1098 954H1007C987 954 987 924 1007 924H1089C1100 924 1100 908 1089 908H1024C1006 908 1006 881 1024 881H1089C1099 881 1099 865 1089 865H1009C991 865 991 838 1009 838ZM1138 852C1138 843 1143 838 1153 838H1229C1314 838 1314 954 1229 954H1153C1143 954 1138 949 1138 940ZM1173 867V923H1227C1264 923 1264 867 1227 867Z"/></g></g></g></g></svg></button>
+      <h1>Impressão 3D <em>sob medida.</em></h1>
+      <p>Da peça que faltava em casa ao presente com nome e sobrenome.<br>Conte sua ideia pelo WhatsApp e retire no balcão.</p>
+      <a class="btn" href="https://wa.me/5551997784222?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20K%26M%203D." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg>Falar pelo WhatsApp</a>
+      <button type="button" class="replay" id="replay">↻ Rever animação</button>
+    </div>
   </div>
 </header>
 
-<nav aria-label="Seções"><div class="wrap">
-  <a href="#produtos">Produtos</a><a href="#pedido">Meu pedido</a><a href="#cursos">Cursos grátis</a>
-</div></nav>
-
 <main>
-  <section class="band" id="cursos" style="padding-bottom:0"><div class="wrap">
-    <div style="display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))">
-    <a href="/curso/?c=x2d" style="display:grid;gap:6px;align-content:start;text-decoration:none;color:#f1f3f6;background:#15171c radial-gradient(circle at 1px 1px,rgba(255,255,255,.07) 1px,transparent 0) 0 0/22px 22px;border-radius:18px;padding:20px;border:1.5px solid #3d7bff">
-      <span style="font:600 13px Inter,sans-serif;color:#3d7bff;letter-spacing:.04em;text-transform:uppercase">Curso grátis</span>
-      <span style="font:700 clamp(20px,4vw,26px)/1.15 'Space Grotesk',sans-serif">Impressão 3D na prática: 21 aulas, cada uma com um teste na impressora</span>
-      <span style="color:#b9c0cb;font-size:15px">Da primeira camada a duas cores, encaixes e acabamento.</span>
-      <span style="justify-self:start;margin-top:6px;background:#3d7bff;color:#fff;border-radius:12px;padding:10px 16px;font-weight:600">Acessar o curso</span>
-    </a>
-    <a href="/curso/?c=pintura" style="display:grid;gap:6px;align-content:start;text-decoration:none;color:#f1f3f6;background:#15171c radial-gradient(circle at 1px 1px,rgba(255,255,255,.07) 1px,transparent 0) 0 0/22px 22px;border-radius:18px;padding:20px;border:1.5px solid #3d7bff">
-      <span style="font:600 13px Inter,sans-serif;color:#3d7bff;letter-spacing:.04em;text-transform:uppercase">Curso grátis</span>
-      <span style="font:700 clamp(20px,4vw,26px)/1.15 'Space Grotesk',sans-serif">Pintura de peças 3D: 20 aulas, do primer ao aerógrafo</span>
-      <span style="color:#b9c0cb;font-size:15px">Preparo, wash, pincel seco, metais, rostos e action figures.</span>
-      <span style="justify-self:start;margin-top:6px;background:#3d7bff;color:#fff;border-radius:12px;padding:10px 16px;font-weight:600">Acessar o curso</span>
-    </a>
-    </div>
-    <p style="margin:10px 0 0;font-size:14px;color:var(--mute)">Um cadastro só (nome, e-mail e senha) abre os dois cursos.</p>
-  </div></section>
-  <section class="band" id="breve" hidden><div class="wrap">
+  <section id="breve" hidden><div class="wrap">
     <h2>Catálogo em preparação</h2>
     <p class="sub">Estamos testando cada peça antes de colocar à venda. Enquanto isso, fale com a gente pelo WhatsApp para encomendas e peças sob medida.</p>
     <p><a class="send" style="display:inline-flex" href="https://wa.me/5551997784222?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20K%26M%203D." target="_blank" rel="noopener">Falar no WhatsApp</a></p>
   </div></section>
 
-  <section class="band" id="produtos"><div class="wrap">
-    <h2>Produtos</h2>
-    <p class="sub">Peças úteis e de decoração, feitas sob encomenda.</p>
+  <section id="produtos"><div class="wrap">
+    <div class="head"><h2 id="prod-t">Produtos</h2>
+    <p id="prod-s">Peças úteis e de decoração, feitas sob encomenda.</p></div>
     <div class="grid" id="g-todos"></div>
   </div></section>
 
-  <section class="band" id="pedido" style="padding-top:0"><div class="wrap">
+  <section id="cursos" style="padding:0"><div class="wrap">
+    <div class="course">
+      <div>
+        <b>CURSOS GRÁTIS · 41 AULAS</b>
+        <h2>Aprenda a imprimir e a pintar em 3D</h2>
+        <p>Aulas curtas, cada uma com um teste prático para fazer em casa. Um cadastro só (nome, e-mail e senha) abre os dois cursos.</p>
+      </div>
+      <div class="go">
+        <a class="btn" href="/curso/?c=x2d"><span>Impressão 3D <small>21 aulas</small></span>↗</a>
+        <a class="btn" href="/curso/?c=pintura"><span>Pintura de peças <small>20 aulas</small></span>↗</a>
+      </div>
+    </div>
+  </div></section>
+  <section id="pedido"><div class="wrap">
     <h2>Meu pedido</h2>
     <p class="sub">Confira os itens e envie. A confirmação, a cor e o prazo combinamos pelo WhatsApp.</p>
     <div class="sum"><ul id="lst"></ul><p class="empty" id="vazio">Nenhum item ainda. Toque em “Adicionar” nos produtos acima.</p><div class="tot" id="tot" hidden><span>Total</span><span id="totv"></span></div></div>
@@ -158,10 +150,10 @@ footer p{margin:0 0 6px}
   </div></section>
 </main>
 
-<footer class="band"><div class="wrap">
-  <p><b>K&amp;M 3D</b> · impressão 3D sob encomenda</p>
-  <p>Pedidos pelo WhatsApp <span id="numtxt"></span> · Daniel Mangoni</p>
-  <p><a href="https://km3d.com.br" target="_blank" rel="noopener" style="color:inherit">KM3D.com.br</a></p>
+<footer><div class="wrap">
+  <a href="/"><img src="marca/KM3D-noite.svg" alt="K&amp;M 3D" width="150" height="25" loading="lazy"></a>
+  <span>Impressão 3D sob encomenda · Daniel Mangoni</span>
+  <a href="https://wa.me/5551997784222?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20K%26M%203D." target="_blank" rel="noopener"><span id="numtxt"></span> ↗</a>
 </div></footer>
 
 <div class="bar">
@@ -172,6 +164,11 @@ footer p{margin:0 0 6px}
   </a>
 </div>
 
+<script>
+{const mark=document.getElementById('mark');
+if(matchMedia('(prefers-reduced-motion: reduce)').matches){mark.pauseAnimations();mark.setCurrentTime(5);}
+for(const id of ['brand','replay']) document.getElementById(id).onclick=()=>{mark.setCurrentTime(0);mark.unpauseAnimations();};}
+</script>
 <script>
 {
 // ===== Ajuste aqui =====
@@ -217,13 +214,14 @@ const esc = s => String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&g
 const sl = (x,k,lbl) => `<label class="op">${lbl}<select data-op="${k}" data-id="${x.id}">${x.opt[k].map((o,i)=>`<option value="${i}">${esc(o.n)}</option>`).join('')}</select></label>`;
 const opts = x => x.opt ? `<div class="ops">${sl(x,'tam','Tamanho')}${sl(x,'corpo','Cor do corpo')}${sl(x,'nome','Cor dos nomes')}<label class="op wide">Nomes, na ordem<input data-op="nomes" data-id="${x.id}" maxlength="80" placeholder="Ex.: Ana, Bia, Caio, Duda"></label></div>` : '';
 const card = x => `<article class="card${x.ativo==='breve'?' soon':''}" id="p-${x.id}">
-  <div class="thumb">${x.imgs&&x.imgs.length>1?`<div class="gal">${x.imgs.map((s,i)=>`<img src="${s}" alt="${x.n}, foto ${i+1}" loading="lazy">`).join('')}</div><div class="dots">${x.imgs.map((s,i)=>`<i${i?'':' class="on"'}></i>`).join('')}</div>`:x.img?`<img src="${x.img}" alt="${x.n}" loading="lazy">${x.ilustr?'<span class="il">Imagem ilustrativa</span>':''}`:`<svg viewBox="0 0 80 80" aria-hidden="true">${IC[x.ic]||''}</svg>`}</div>
+  <div class="thumb">${x.ativo==='breve'?'<span class="tag">Em breve</span>':''}${x.imgs&&x.imgs.length>1?`<div class="gal">${x.imgs.map((s,i)=>`<img src="${s}" alt="${x.n}, foto ${i+1}" loading="lazy">`).join('')}</div><div class="dots">${x.imgs.map((s,i)=>`<i${i?'':' class="on"'}></i>`).join('')}</div>`:x.img?`<img src="${x.img}" alt="${x.n}" loading="lazy">${x.ilustr?'<span class="il">Imagem ilustrativa</span>':''}`:`<svg viewBox="0 0 80 80" aria-hidden="true">${IC[x.ic]||''}</svg>`}</div>
   <div class="bd"><h3>${x.n}</h3><p>${x.d}</p>${x.ativo===true?opts(x):''}
-  ${x.ativo==='breve'?'<span class="tag">Em breve à venda</span>':`<div class="row"><span class="price" id="pr-${x.id}">${x.opt?'a partir de ':''}${brl(x.p)}</span><span class="ctl" data-id="${x.id}"></span></div>`}
+  ${x.ativo==='breve'?'':`<div class="row"><span class="price" id="pr-${x.id}">${x.opt?'a partir de ':''}${brl(x.p)}</span><span class="ctl" data-id="${x.id}"></span></div>`}
   </div></article>`;
 { const ls=P.filter(x=>x.ativo).sort((a,b)=>(b.ativo===true)-(a.ativo===true)); document.getElementById('g-todos').innerHTML = ls.map(card).join(''); document.getElementById('produtos').hidden = !ls.length; }
-document.getElementById('breve').hidden = P.some(x=>x.ativo===true);
-if(!P.some(x=>x.ativo===true)){ for (const s of ['nav','#pedido','.bar']) { const el=document.querySelector(s); if(el) el.hidden=true; } document.body.style.paddingBottom='0'; }
+document.getElementById('breve').hidden = true;
+if(!P.some(x=>x.ativo===true)){ document.getElementById('prod-t').textContent='Próximos lançamentos'; document.getElementById('prod-s').textContent='Estamos testando as peças antes de abrir as vendas. Já dá para conhecer os primeiros modelos.'; }
+if(!P.some(x=>x.ativo===true)){ for (const s of ['#nav-pedido','#pedido','.bar']) { const el=document.querySelector(s); if(el) el.hidden=true; } document.body.style.paddingBottom='0'; }
 
 const ctl = id => q[id] ? `<div class="qty on"><button type="button" data-a="-" data-id="${id}" aria-label="Diminuir">−</button><output aria-live="polite">${q[id]}</output><button type="button" data-a="+" data-id="${id}" aria-label="Aumentar">+</button></div>`
   : `<button type="button" class="add" data-a="+" data-id="${id}">Adicionar</button>`;
