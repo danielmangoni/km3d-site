@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Curso prático de impressão 3D – K&amp;M 3D</title>
-<meta name="description" content="Curso gratuito da K&amp;M 3D: 21 aulas curtas de impressão 3D na Bambu Lab X2D, cada uma com um teste para fazer na impressora. Crie seu acesso com seu e-mail.">
-<meta property="og:title" content="Curso prático de impressão 3D – K&amp;M 3D">
-<meta property="og:description" content="21 aulas curtas, cada uma com um teste na impressora. Grátis, com acesso pelo seu e-mail.">
+<title>Cursos grátis de impressão 3D e pintura – K&amp;M 3D</title>
+<meta name="description" content="Cursos gratuitos da K&amp;M 3D: impressão 3D na Bambu Lab X2D (21 aulas) e pintura de peças 3D (20 aulas). Aulas curtas, cada uma com um teste prático. Crie seu acesso com seu e-mail.">
+<meta property="og:title" content="Cursos grátis de impressão 3D e pintura – K&amp;M 3D">
+<meta property="og:description" content="Impressão 3D (21 aulas) e pintura de peças (20 aulas). Grátis, com acesso pelo seu e-mail.">
 <meta property="og:url" content="https://km3d.com.br/curso/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -47,6 +47,7 @@ input{font:16px Inter,sans-serif;padding:12px;border-radius:12px;border:1.5px so
 .or{display:flex;align-items:center;gap:10px;color:var(--mute);font-size:13px}.or::before,.or::after{content:"";flex:1;border-top:1px solid var(--line)}
 .msg{margin:0;font-size:15px;padding:10px 12px;border-radius:10px;background:light-dark(#eef3ff,#1a2233)}
 .msg.err{background:light-dark(#fdeeee,#2c1a1a);color:light-dark(#a32020,#ffb4b4)}
+.curso{border:1.5px solid var(--line);border-radius:14px;padding:14px;display:grid;gap:8px}.curso h3{margin:0;font:700 18px "Space Grotesk",Inter,sans-serif}.curso p{margin:0;font-size:15px;color:var(--mute)}
 .note{font-size:13px;color:var(--mute);margin:0}
 button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 footer{color:var(--mute);font-size:14px}
@@ -58,14 +59,12 @@ footer a{color:inherit}
   <div class="wrap hero">
     <div>
       <a class="brand" href="/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l9 5v10l-9 5-9-5V7z" fill="none" stroke="#3d7bff" stroke-width="2" stroke-linejoin="round"/><path d="M3 7l9 5 9-5M12 12v10" fill="none" stroke="#9aa1ad" stroke-width="1.6"/></svg>K&amp;M 3D</a>
-      <h1>Curso prático de impressão 3D</h1>
-      <p class="lead">21 aulas curtas para a Bambu Lab X2D. Pouca leitura e muito teste: cada aula traz 3 ideias, uma peça para imprimir e o que observar nela.</p>
-      <ol class="steps"><li><b>1</b> Crie seu acesso</li><li><b>2</b> Comece pela Aula 1</li></ol>
+      <h1>Cursos grátis de impressão 3D</h1>
+      <p class="lead">Pouca leitura e muito teste: cada aula traz poucas ideias, uma peça para fazer e o que observar nela. Um acesso só abre os dois cursos.</p>
+      <ol class="steps"><li><b>1</b> Crie seu acesso</li><li><b>2</b> Escolha o curso</li><li><b>3</b> Comece pela Aula 1</li></ol>
       <ul class="topics">
-        <li>Iniciante: primeira camada, altura de camada, filamento úmido</li>
-        <li>Intermediário: resistência, orientação, suporte, imprimir mais rápido</li>
-        <li>Materiais: PLA, PETG, TPU, ABS e ASA</li>
-        <li>Avançado: encaixes, duas cores sem desperdício, modificadores, ímã embutido, acabamento</li>
+        <li><b>Impressão 3D (21 aulas, Bambu Lab X2D):</b> primeira camada, resistência, suportes, imprimir mais rápido, PLA a ASA, duas cores, encaixes, ímã embutido e acabamento</li>
+        <li><b>Pintura de peças 3D (20 aulas):</b> preparo e primer, wash, pincel seco, metais, aerógrafo, rostos, action figures e verniz</li>
       </ul>
     </div>
 
@@ -74,7 +73,7 @@ footer a{color:inherit}
 
       <!-- Entrar / criar acesso -->
       <div id="v-login" hidden style="display:grid;gap:14px">
-        <h2>Acesse o curso grátis</h2>
+        <h2>Acesse os cursos grátis</h2>
         <div class="tabs" role="tablist">
           <button type="button" role="tab" id="t-novo" aria-selected="true">Criar acesso</button>
           <button type="button" role="tab" id="t-entrar" aria-selected="false">Já tenho acesso</button>
@@ -89,6 +88,14 @@ footer a{color:inherit}
         <p class="note">Usamos seu e-mail só para o acesso ao curso e, às vezes, para avisar de aulas novas. Você pode pedir para apagar seu cadastro pelo WhatsApp da K&amp;M 3D.</p>
       </div>
 
+      <!-- Escolher o curso -->
+      <div id="v-cursos" hidden style="display:grid;gap:14px">
+        <h2>Escolha o curso</h2>
+        <div id="lista" style="display:grid;gap:12px"></div>
+        <p class="note" id="quem"></p>
+        <a class="btn alt" href="/curso/?sair=1">Sair</a>
+      </div>
+
       <p class="msg" id="msg" hidden></p>
     </div>
   </div>
@@ -99,10 +106,10 @@ footer a{color:inherit}
 </div></footer>
 
 <script type="module">
-import { firebaseConfig, CURSO_DOC, SDK } from './firebase-config.js';
+import { firebaseConfig, CURSOS, SDK } from './firebase-config.js';
 const $ = id => document.getElementById(id);
 const msg = (t, err) => { const m = $('msg'); m.hidden = !t; m.textContent = t || ''; m.classList.toggle('err', !!err); };
-const show = v => { $('carregando').hidden = true; for (const x of ['v-login']) $(x).hidden = x !== v; };
+const show = v => { $('carregando').hidden = true; for (const x of ['v-login', 'v-cursos']) $(x).hidden = x !== v; };
 
 if (firebaseConfig.apiKey.startsWith('COLE')) {
   $('carregando').textContent = 'O acesso ao curso abre em breve.';
@@ -130,10 +137,13 @@ const ERROS = {
 const erro = e => msg(ERROS[e?.code] || 'Não deu certo agora. Tente de novo em instantes.', true);
 
 // "Sair" vindo de dentro do curso
-if (new URLSearchParams(location.search).has('sair')) {
+const qs = new URLSearchParams(location.search);
+if (qs.has('sair')) {
   await A.signOut(auth);
   history.replaceState(null, '', location.pathname);
 }
+// ?c=pintura abre direto esse curso depois do login
+const pedido = CURSOS.find(c => c.id === qs.get('c'));
 
 let modo = 'novo';
 const setModo = m => {
@@ -160,24 +170,37 @@ async function registrarAluno(u, nome) {
   } catch (e) { console.warn('cadastro do aluno', e); }
 }
 
-async function abrirCurso(u) {
+function escolher(u) {
+  $('lista').replaceChildren(...CURSOS.map(c => {
+    const d = document.createElement('div'); d.className = 'curso';
+    const h = document.createElement('h3'); h.textContent = c.titulo;
+    const p = document.createElement('p'); p.textContent = c.resumo;
+    const a = document.createElement('a'); a.className = 'btn'; a.href = '/curso/?c=' + c.id; a.textContent = 'Abrir o curso';
+    a.onclick = ev => { ev.preventDefault(); history.pushState(null, '', a.href); abrirCurso(u, c); };
+    d.append(h, p, a); return d;
+  }));
+  $('quem').textContent = 'Conectado como ' + u.email;
+  msg(''); show('v-cursos');
+}
+
+async function abrirCurso(u, curso) {
   $('carregando').hidden = false; $('carregando').textContent = 'Abrindo o curso…';
-  $('v-login').hidden = true;
-  await registrarAluno(u, sessionStorage.getItem('km3d-nome'));
+  $('v-login').hidden = true; $('v-cursos').hidden = true;
   let html;
   try {
-    const s = await F.getDoc(F.doc(db, ...CURSO_DOC));
+    const s = await F.getDoc(F.doc(db, 'cursos', curso.id));
     html = s.exists() ? s.data().html : null;
   } catch (e) { console.error(e); }
-  if (!html) { $('carregando').textContent = 'Seu acesso está criado. O curso está sendo atualizado; volte em alguns minutos.'; return; }
-  const barra = `<div style="position:fixed;right:12px;bottom:12px;z-index:99;display:flex;gap:8px;align-items:center;font:13px Inter,system-ui,sans-serif;background:rgba(21,23,28,.92);color:#eceef2;padding:6px 6px 6px 12px;border-radius:99px;box-shadow:0 2px 10px rgba(0,0,0,.25)">${u.email.replace(/[<>&"]/g, '')}<a href="/curso/?sair=1" style="color:#fff;background:#3d7bff;border-radius:99px;padding:6px 12px;text-decoration:none;font-weight:600">Sair</a></div>`;
+  if (!html) { $('carregando').hidden = true; history.replaceState(null, '', '/curso/'); escolher(u); msg('Esse curso está sendo atualizado. Volte em alguns minutos ou abra o outro.', true); return; }
+  const barra = `<div style="position:fixed;right:12px;bottom:12px;z-index:99;display:flex;gap:8px;align-items:center;font:13px Inter,system-ui,sans-serif;background:rgba(21,23,28,.92);color:#eceef2;padding:6px 6px 6px 12px;border-radius:99px;box-shadow:0 2px 10px rgba(0,0,0,.25)">${u.email.replace(/[<>&"]/g, '')}<a href="/curso/" style="color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:99px;padding:5px 12px;text-decoration:none;font-weight:600">Cursos</a><a href="/curso/?sair=1" style="color:#fff;background:#3d7bff;border-radius:99px;padding:6px 12px;text-decoration:none;font-weight:600">Sair</a></div>`;
   html = html.replace(/<body([^>]*)>/i, m => m + barra);
   document.open(); document.write(html); document.close();
 }
 
 A.onAuthStateChanged(auth, async u => {
   if (!u) { show('v-login'); return; }
-  abrirCurso(u);
+  await registrarAluno(u, sessionStorage.getItem('km3d-nome'));
+  if (pedido) abrirCurso(u, pedido); else escolher(u);
 });
 
 $('f-login').onsubmit = async ev => {
