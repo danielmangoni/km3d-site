@@ -62,7 +62,8 @@ section h2{font-size:clamp(33px,3vw,46px)}
 .gal{cursor:pointer;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;width:100%;height:100%;scrollbar-width:none}.gal::-webkit-scrollbar{display:none}.gal img{flex:0 0 100%;scroll-snap-align:start}
 .dots{position:absolute;bottom:15px;right:15px;display:flex;gap:6px;padding:8px 10px;background:#fff;border-radius:30px;pointer-events:none}.dots i{width:8px;height:8px;border-radius:50%;background:#c9d2ec}.dots i.on{background:var(--navy)}
 #produtos:not([hidden])+#impressoes{padding-top:0}
-.mosaic{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;margin:0}
+.mosaic{display:grid;grid-template-columns:repeat(4,1fr);gap:26px;margin:0}
+@media(max-width:1000px) and (min-width:741px){.mosaic{grid-template-columns:repeat(3,1fr)}}
 .mosaic figure{margin:0}
 .mosaic img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:23px;background:#e1e7fa}
 .mosaic figcaption{margin-top:14px;font-size:15px;color:var(--mute)}.mosaic figcaption b{display:block;color:var(--ink);font-size:19px;letter-spacing:-.02em;margin-bottom:2px}
@@ -132,11 +133,15 @@ M429 870H523C539 870 539 846 523 846H426C411 846 410 861 421 866Z M431 911H405C3
 
   <section id="impressoes"><div class="wrap">
     <div class="head"><h2>Impressões reais</h2>
-    <p>Peças que já saíram da nossa impressora. Fotos de verdade, só com ajuste de luz e corte.</p></div>
+    <p>Peças que já saíram da nossa impressora. Fotos de verdade das peças, só com ajuste de luz e o fundo desfocado.</p></div>
     <div class="mosaic">
-      <figure><img src="fotos/imp-rei-anao-trono-800.jpg" alt="Estátua de um rei anão sentado no trono, impressa em PLA cinza" width="800" height="1000" loading="lazy"><figcaption><b>Rei anão no trono</b>Estátua em PLA cinza, com detalhe fino na barba e no trono.</figcaption></figure>
-      <figure><img src="fotos/imp-mago-sentado-800.jpg" alt="Mago sentado na beirada da estante, impresso em PLA efeito mármore" width="800" height="1000" loading="lazy"><figcaption><b>Mago sentado</b>Feito para a beirada da estante, em PLA efeito mármore.</figcaption></figure>
-      <figure><img src="fotos/imp-spinner-morcego-800.jpg" alt="Dois spinners em formato de morcego recém-impressos na mesa da impressora" width="800" height="1000" loading="lazy"><figcaption><b>Spinner de morcego</b>Recém-saído da mesa da impressora, com rolamento no centro.</figcaption></figure>
+      <figure><img src="fotos/imp-rei-thror-trono-800.jpg" alt="Estátua do rei anão Thrór no trono, impressa em PLA cinza" width="800" height="1000" loading="lazy"><figcaption><b>Rei Thrór no trono</b>Estátua em PLA cinza, com detalhe fino na barba e no trono.</figcaption></figure>
+      <figure><img src="fotos/imp-gandalf-sentado-800.jpg" alt="Gandalf sentado, impresso em PLA efeito mármore" width="800" height="1000" loading="lazy"><figcaption><b>Gandalf sentado</b>Feito para a beirada da estante, em PLA efeito mármore.</figcaption></figure>
+      <figure><img src="fotos/imp-esqueletos-barco-800.jpg" alt="Vara com esqueletos articulados sobre uma base em forma de barco pirata" width="800" height="1000" loading="lazy"><figcaption><b>Esqueletos no barco pirata</b>Vara giratória com esqueletos articulados, na base de barco que desenhamos aqui.</figcaption></figure>
+      <figure><img src="fotos/imp-dragao-articulado-800.jpg" alt="Filhote de dragão articulado em tons de lilás" width="800" height="1000" loading="lazy"><figcaption><b>Dragão articulado</b>Filhote com asas e cauda que se mexem, em tons de lilás.</figcaption></figure>
+      <figure><img src="fotos/imp-spinner-batman-800.jpg" alt="Dois spinners do Batman com rolamento impresso" width="800" height="1000" loading="lazy"><figcaption><b>Spinner do Batman</b>Gira num rolamento impresso na própria peça.</figcaption></figure>
+      <figure><img src="fotos/imp-pote-verde-800.jpg" alt="Pote redondo verde com textura por fora" width="800" height="1000" loading="lazy"><figcaption><b>Pote verde texturizado</b>Textura na parede de fora e acabamento brilhante por dentro.</figcaption></figure>
+      <figure><img src="fotos/imp-porta-escovas-lore-edi-800.jpg" alt="Porta-escovas branco com os nomes Lore e Edi" width="800" height="1000" loading="lazy"><figcaption><b>Porta-escovas Lore e Edi</b>Projeto nosso, com o nome de cada pessoa e lugar para o creme dental.</figcaption></figure>
     </div>
   </div></section>
 
