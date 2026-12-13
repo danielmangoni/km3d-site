@@ -11,12 +11,20 @@ jobs:
   publicar:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      # Sem os segredos ainda (contas não criadas), só avisa e termina sem erro.
+      - id: seg
+        env: { T: '${{ secrets.CLOUDFLARE_API_TOKEN }}', K: '${{ secrets.ANTHROPIC_API_KEY }}' }
+        run: if [ -n "$T" ] && [ -n "$K" ]; then echo "ok=1" >> "$GITHUB_OUTPUT"; else echo "::notice::Faltam os segredos; o avaliador não foi publicado."; fi
+      - if: steps.seg.outputs.ok == '1'
+        uses: actions/checkout@v4
+      - if: steps.seg.outputs.ok == '1'
+        uses: actions/setup-node@v4
         with: { node-version: 22 }
-      - run: npm ci
+      - if: steps.seg.outputs.ok == '1'
+        run: npm ci
         working-directory: worker
-      - uses: cloudflare/wrangler-action@v3
+      - if: steps.seg.outputs.ok == '1'
+        uses: cloudflare/wrangler-action@v3
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
