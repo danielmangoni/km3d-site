@@ -4,7 +4,7 @@
 name: Publicar avaliador de fotos
 on:
   push:
-    branches: [main, claude/project-thread-rgusj4]
+    branches: [main]
     paths: ['worker/**', '.github/workflows/avaliador.yml']
   workflow_dispatch:
 jobs:
