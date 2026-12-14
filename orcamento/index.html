@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101c47">
+<title>Orçamento de impressão 3D • K&amp;M 3D</title>
+<meta name="description" content="Mande seu arquivo 3D, link ou foto e receba o orçamento de impressão 3D da K&amp;M 3D pelo WhatsApp.">
+<meta property="og:title" content="Orçamento de impressão 3D • K&amp;M 3D">
+<meta property="og:description" content="Mande seu arquivo, link ou foto e receba o orçamento.">
+<meta property="og:url" content="https://km3d.com.br/orcamento/">
+<style>
+/* Identidade K&M 3D (Projeto ID, 12/12/2026): marca Contínuo opção A, degradê #ABAFFF→#75FFF0 sobre marinho #101C47,
+   botão #B3BBFF→#80F8EC, fundo claro #F6F8FF, Segoe UI/Arial. Referência: Projeto ID/04 - Site/KM3D-Previa.html */
+:root{color-scheme:light;--navy:#101c47;--bg:#f6f8ff;--ink:#101c47;--mute:#516080;--card:#fff;--line:#d9e0f3;--acc:#2834da;--mint:#86f8ee;--grad:linear-gradient(105deg,#b3bbff,#80f8ec)}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Segoe UI',Arial,sans-serif;overflow-x:clip;padding-bottom:110px}
+h1,h2,h3{line-height:1.12;margin:0;letter-spacing:-.045em;text-wrap:balance}
+.wrap{width:min(1120px,90%);margin:auto;position:relative}
+header{position:relative;overflow:hidden;color:#fff;background:radial-gradient(ellipse at 51% 110%,#21407c55,transparent 65%),var(--navy)}
+.wave{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.top{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:23px 0;border-bottom:1px solid #ffffff21;font-size:15px;font-weight:600}
+.top img{display:block;width:150px;height:auto}
+.top div{display:flex;align-items:center;gap:35px}
+.top a{color:inherit;text-decoration:none}.top a:hover{color:var(--mint)}
+.outline{border:1px solid #9aebe980;padding:9px 20px;border-radius:40px;color:var(--mint)!important}
+.hero{text-align:center;padding:20px 0 65px}
+.brand{display:block;width:min(650px,100%);margin:0 auto -10px;background:none;border:0;padding:0;cursor:pointer}
+.brand svg{display:block;width:100%;height:auto;overflow:visible}
+h1{font-size:clamp(30px,3.6vw,55px);font-weight:650}
+h1 em{font-style:normal;color:#8ff5ef}
+.hero p{margin:17px auto 28px;color:#c9d5ee;font-size:18px;max-width:620px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:14px;border-radius:32px;padding:14px 25px;color:var(--navy);background:var(--grad);font-weight:700;text-decoration:none;transition:transform .2s;border:0;font-size:16px;cursor:pointer}
+.btn:hover{transform:translateY(-3px)}.btn svg{width:20px;height:20px}
+.replay{position:absolute;right:0;bottom:23px;color:#c6d3ee;font-size:14px;background:none;border:0;cursor:pointer;font-family:inherit}.replay:hover{color:#fff}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #2834da;outline-offset:3px}
+header a:focus-visible,header button:focus-visible,footer a:focus-visible{outline-color:var(--mint)}
+section{padding:64px 0}
+section h2{font-size:clamp(33px,3vw,46px)}
+.head{display:flex;align-items:center;justify-content:space-between;gap:24px;margin-bottom:30px}
+.head p,section .sub{color:var(--mute);max-width:435px;margin:0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:30px}
+.card{display:grid;align-content:start}
+.thumb{position:relative;overflow:hidden;border-radius:23px;background:#e1e7fa;aspect-ratio:4/3;display:grid;place-items:center}
+.thumb svg{width:40%;height:auto}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.thumb .il{position:absolute;right:10px;bottom:10px;font-size:12px;background:rgba(16,28,71,.7);color:#fff;border-radius:6px;padding:2px 6px}
+.tag{position:absolute;top:18px;left:18px;background:var(--navy);color:#a2fff3;border-radius:30px;font-weight:600;font-size:13px;padding:7px 15px;z-index:1}
+.card h3{font-size:25px;margin:20px 0 10px}
+.card p{margin:0 0 12px;color:#52617c}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.price{font-weight:700;font-size:21px;white-space:nowrap}
+.qty{display:flex;align-items:center;border:1.5px solid var(--line);border-radius:30px;overflow:hidden;background:#fff}
+.qty button{width:44px;height:44px;border:0;background:transparent;color:var(--ink);font-size:22px;cursor:pointer}
+.qty output{width:30px;text-align:center;font-weight:600}
+.qty.on{border-color:#80f8ec}
+.add{height:44px;border:0;border-radius:30px;background:var(--grad);color:var(--navy);font-weight:700;font-size:15px;padding:0 20px;cursor:pointer}
+.ops{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,130px),1fr));gap:8px;margin:0 0 12px}.op{display:grid;gap:4px;font-size:13px;font-weight:600;color:var(--mute)}.op.wide{grid-column:1/-1}
+.op select,.op input{font:16px 'Segoe UI',Arial,sans-serif;padding:10px;border-radius:12px;border:1.5px solid var(--line);background:#fff;color:var(--ink);width:100%;min-height:44px}
+.gal{cursor:pointer;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;width:100%;height:100%;scrollbar-width:none}.gal::-webkit-scrollbar{display:none}.gal img{flex:0 0 100%;scroll-snap-align:start}
+.dots{position:absolute;bottom:15px;right:15px;display:flex;gap:6px;padding:8px 10px;background:#fff;border-radius:30px;pointer-events:none}.dots i{width:8px;height:8px;border-radius:50%;background:#c9d2ec}.dots i.on{background:var(--navy)}
+#produtos:not([hidden])+#impressoes{padding-top:0}
+.quote{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:40px;align-items:start;background:#fff;border:1px solid var(--line);border-radius:28px;padding:44px;box-shadow:0 18px 50px -30px rgba(16,28,71,.35)}
+.quote .kick{font-size:13px;letter-spacing:.12em;font-weight:700;color:var(--acc)}
+.quote h2{margin:12px 0 14px}
+.quote .sub{max-width:none}
+.steps{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:14px}.steps li{display:flex;gap:12px;align-items:flex-start;color:#2c3a66}.steps b{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--grad);color:var(--navy);font-size:14px}
+.qf{display:grid;gap:14px;max-width:none}.qf .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.qf label small{font-weight:400;color:var(--mute)}
+.drop{display:grid;place-items:center;text-align:center;gap:6px;border:2px dashed #aeb9e6;border-radius:18px;padding:26px 16px;background:#f3f6ff;cursor:pointer;transition:background .2s,border-color .2s;font-weight:600}
+.drop.on{background:#e6fbf8;border-color:#5fe3d6}.drop span{font-weight:400;color:var(--mute);font-size:14px}.drop input{position:absolute;width:1px;height:1px;opacity:0}
+.drop svg{width:34px;height:34px;color:var(--acc)}
+.files{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:14px}.files li{display:flex;justify-content:space-between;gap:10px;background:#f6f8ff;border-radius:10px;padding:8px 12px}.files button{border:0;background:none;color:var(--mute);cursor:pointer;font-size:16px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips label{display:inline-flex;align-items:center;gap:6px;font-weight:500;font-size:14px;border:1.5px solid var(--line);border-radius:30px;padding:8px 14px;cursor:pointer;background:#fff}.chips input{width:auto;margin:0;accent-color:#2834da}.chips label:has(input:checked){border-color:#2834da;background:#eef0ff}
+.qmsg{margin:0;font-size:15px;font-weight:600}.qmsg.ok{color:#0b7a5c}.qmsg.err{color:#b3261e}
+.btn.dark{background:var(--navy);color:#fff}
+.hero .ctas{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}.btn.ghost{background:transparent;color:#fff;border:1px solid #9aebe980}
+.mosaic{display:grid;grid-template-columns:repeat(4,1fr);gap:26px;margin:0}
+@media(max-width:1000px) and (min-width:741px){.mosaic{grid-template-columns:repeat(3,1fr)}}
+.mosaic figure{margin:0}
+.mosaic img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:23px;background:#e1e7fa}
+.mosaic figcaption{margin-top:14px;font-size:15px;color:var(--mute)}.mosaic figcaption b{display:block;color:var(--ink);font-size:19px;letter-spacing:-.02em;margin-bottom:2px}
+.course{display:flex;align-items:center;justify-content:space-between;gap:30px;border-radius:25px;background:linear-gradient(115deg,#d6d8ff,#bcf8f3);padding:50px;margin-bottom:62px}
+.course b{font-size:13px;letter-spacing:.12em}
+.course h2{margin:14px 0;font-size:36px}
+.course p{margin:0;color:#2c3a66;max-width:520px}
+.course .go{display:grid;gap:12px;flex:none}
+.course .btn{background:var(--navy);color:#fff;white-space:nowrap;justify-content:space-between}
+.course .btn small{font-weight:400;opacity:.75}
+form{display:grid;gap:12px;max-width:560px}
+label{font-weight:600;font-size:15px;display:grid;gap:6px}
+input,textarea,select{font:16px 'Segoe UI',Arial,sans-serif;padding:12px;border-radius:12px;border:1.5px solid var(--line);background:#fff;color:var(--ink);width:100%}
+textarea{min-height:84px;resize:vertical}
+.sum{background:#fff;border:1px solid var(--line);border-radius:23px;padding:18px;margin-bottom:14px}
+.sum ul{list-style:none;margin:0;padding:0}
+.sum li{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px dashed var(--line)}
+.sum li span:last-child{white-space:nowrap}
+.sum .tot{display:flex;justify-content:space-between;font-weight:700;font-size:18px;padding-top:10px}
+.empty{color:var(--mute);margin:0}
+.note{font-size:14px;color:var(--mute)}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:9;background:var(--navy);color:#fff;padding:10px max(4vw,12px) calc(10px + env(safe-area-inset-bottom));display:flex;gap:12px;align-items:center;justify-content:space-between;box-shadow:0 -6px 20px rgba(16,28,71,.25)}
+.bar .info{font-size:14px;line-height:1.3}.bar .info b{font-size:18px;display:block}
+.send{display:flex;align-items:center;gap:8px;background:var(--grad);color:var(--navy);text-decoration:none;font-weight:700;border-radius:30px;padding:0 20px;min-height:48px;white-space:nowrap}
+.send[aria-disabled=true]{opacity:.45;pointer-events:none}
+.send svg{width:22px;height:22px}
+footer{background:var(--navy);color:#c9d5ee;font-size:15px}
+footer .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:39px 0}
+footer img{display:block;width:150px;height:auto}
+footer a{color:inherit;text-decoration:none}footer a:hover{color:var(--mint)}
+@media(max-width:740px){.quote{grid-template-columns:1fr;padding:26px 20px;gap:26px}.qf .two{grid-template-columns:1fr}.mosaic{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin-right:-5.6%;padding-right:5.6%;scrollbar-width:none}.mosaic figure{flex:0 0 72%;scroll-snap-align:start}.mosaic figcaption{font-size:14px}.mosaic figcaption b{font-size:16px}.top div{gap:15px}.top img{width:104px}.top{font-size:13px;padding:20px 0}.top .outline{display:none}.brand{margin:10px auto 3px}.hero{padding-bottom:37px}.hero p{font-size:16px;margin:15px auto 23px}.replay{position:static;display:block;margin:21px auto 0}.grid{grid-template-columns:1fr}.head,.course,footer .wrap{flex-direction:column;align-items:start;gap:15px}.wave{opacity:.48}section{padding:36px 0}.course{padding:28px;margin-bottom:35px}.course h2{font-size:29px}.course .go{width:100%}.head{margin-bottom:22px}.hero h1{max-width:410px;margin:auto}.card h3{font-size:23px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+.pg{padding:26px 0 44px}.pg a.back{color:#c9d5ee;text-decoration:none;font-size:15px}.pg a.back:hover{color:var(--mint)}
+body.orc{padding-bottom:0}
+#orcamento{padding-top:44px}
+</style>
+</head>
+<body class="orc">
+<header>
+  <svg aria-hidden="true" class="wave" viewBox="0 0 1440 600" preserveAspectRatio="none" fill="none" stroke-width="1.3"><g stroke="#9caaff" opacity=".27"><path d="M-30 65 C175 80 170 492 456 504 S754 700 900 630"/><path d="M-30 78 C175 97 170 499 456 512 S754 700 900 630"/><path d="M-30 91 C175 114 170 506 456 520 S754 700 900 630"/><path d="M-30 104 C175 131 170 513 456 528 S754 700 900 630"/><path d="M-30 117 C175 148 170 520 456 536 S754 700 900 630"/><path d="M-30 130 C175 165 170 527 456 544 S754 700 900 630"/><path d="M-30 143 C175 182 170 534 456 552 S754 700 900 630"/><path d="M-30 156 C175 199 170 541 456 560 S754 700 900 630"/><path d="M-30 169 C175 216 170 548 456 568 S754 700 900 630"/><path d="M-30 182 C175 233 170 555 456 576 S754 700 900 630"/><path d="M-30 195 C175 250 170 562 456 584 S754 700 900 630"/><path d="M-30 208 C175 267 170 569 456 592 S754 700 900 630"/><path d="M-30 221 C175 284 170 576 456 600 S754 700 900 630"/><path d="M-30 234 C175 301 170 583 456 608 S754 700 900 630"/><path d="M-30 247 C175 318 170 590 456 616 S754 700 900 630"/><path d="M-30 260 C175 335 170 597 456 624 S754 700 900 630"/><path d="M-30 273 C175 352 170 604 456 632 S754 700 900 630"/><path d="M-30 286 C175 369 170 611 456 640 S754 700 900 630"/><path d="M-30 299 C175 386 170 618 456 648 S754 700 900 630"/><path d="M-30 312 C175 403 170 625 456 656 S754 700 900 630"/><path d="M-30 325 C175 420 170 632 456 664 S754 700 900 630"/><path d="M-30 338 C175 437 170 639 456 672 S754 700 900 630"/><path d="M-30 351 C175 454 170 646 456 680 S754 700 900 630"/><path d="M-30 364 C175 471 170 653 456 688 S754 700 900 630"/><path d="M-30 377 C175 488 170 660 456 696 S754 700 900 630"/></g><g transform="translate(1440 0) scale(-1 1)" stroke="#82ffed" opacity=".23"><path d="M-30 65 C175 80 170 492 456 504 S754 700 900 630"/><path d="M-30 78 C175 97 170 499 456 512 S754 700 900 630"/><path d="M-30 91 C175 114 170 506 456 520 S754 700 900 630"/><path d="M-30 104 C175 131 170 513 456 528 S754 700 900 630"/><path d="M-30 117 C175 148 170 520 456 536 S754 700 900 630"/><path d="M-30 130 C175 165 170 527 456 544 S754 700 900 630"/><path d="M-30 143 C175 182 170 534 456 552 S754 700 900 630"/><path d="M-30 156 C175 199 170 541 456 560 S754 700 900 630"/><path d="M-30 169 C175 216 170 548 456 568 S754 700 900 630"/><path d="M-30 182 C175 233 170 555 456 576 S754 700 900 630"/><path d="M-30 195 C175 250 170 562 456 584 S754 700 900 630"/><path d="M-30 208 C175 267 170 569 456 592 S754 700 900 630"/><path d="M-30 221 C175 284 170 576 456 600 S754 700 900 630"/><path d="M-30 234 C175 301 170 583 456 608 S754 700 900 630"/><path d="M-30 247 C175 318 170 590 456 616 S754 700 900 630"/><path d="M-30 260 C175 335 170 597 456 624 S754 700 900 630"/><path d="M-30 273 C175 352 170 604 456 632 S754 700 900 630"/><path d="M-30 286 C175 369 170 611 456 640 S754 700 900 630"/><path d="M-30 299 C175 386 170 618 456 648 S754 700 900 630"/><path d="M-30 312 C175 403 170 625 456 656 S754 700 900 630"/><path d="M-30 325 C175 420 170 632 456 664 S754 700 900 630"/><path d="M-30 338 C175 437 170 639 456 672 S754 700 900 630"/><path d="M-30 351 C175 454 170 646 456 680 S754 700 900 630"/><path d="M-30 364 C175 471 170 653 456 688 S754 700 900 630"/><path d="M-30 377 C175 488 170 660 456 696 S754 700 900 630"/></g></svg>
+  <div class="wrap">
+    <div class="top">
+      <a href="/" aria-label="K&amp;M 3D, início"><img src="/marca/KM3D-noite.svg" alt="K&amp;M 3D" width="150" height="25"></a>
+      <div><a href="/orcamento/" aria-current="page">Orçamento</a><a href="/#impressoes">Impressões</a><a href="/#cursos">Cursos grátis</a><a class="outline" href="https://wa.me/5551997784222?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20K%26M%203D." target="_blank" rel="noopener">WhatsApp ↗</a></div>
+    </div>
+    <div class="pg"><a class="back" href="/">← Voltar ao início</a></div>
+  </div>
+</header>
+
+<main>
+  <section id="orcamento"><div class="wrap">
+    <div class="quote">
+      <div>
+        <span class="kick">ORÇAMENTO GRÁTIS</span>
+        <h2>Tem um projeto para imprimir?</h2>
+        <p class="sub">Mande o arquivo 3D, o link do modelo ou uma foto do que você precisa. A gente analisa e responde com preço e prazo.</p>
+        <ol class="steps">
+          <li><b>1</b><span>Envie o arquivo (STL, 3MF, OBJ, STEP), um link (MakerWorld, Printables, Thingiverse) ou fotos e desenhos com medidas.</span></li>
+          <li><b>2</b><span>Conte para que serve a peça: material, resistência, cor e tamanho.</span></li>
+          <li><b>3</b><span>Respondemos pelo WhatsApp com orçamento e sugestões de material.</span></li>
+        </ol>
+      </div>
+      <form class="qf" id="qf" novalidate>
+        <div class="two">
+          <label>Seu nome<input name="nome" autocomplete="name" required placeholder="Como podemos te chamar"></label>
+          <label>WhatsApp<input name="whats" type="tel" inputmode="tel" autocomplete="tel" required placeholder="(51) 99999-9999"></label>
+        </div>
+        <label class="drop" id="drop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M6 10l6-6 6 6M4 20h16"/></svg>Arraste os arquivos aqui ou toque para escolher<span>STL, 3MF, OBJ, STEP, fotos ou PDF · até 25 MB no total</span><input type="file" id="qfiles" multiple accept=".stl,.3mf,.obj,.step,.stp,.f3d,.zip,.pdf,image/*"></label>
+        <ul class="files" id="qlist"></ul>
+        <label><span>Link do modelo <small>(opcional)</small></span><input name="link" type="url" inputmode="url" placeholder="https://makerworld.com/..."></label>
+        <label>Descreva o projeto<textarea name="desc" required placeholder="O que é a peça, onde vai ser usada, medidas aproximadas, quantidade, prazo..."></textarea></label>
+        <div><label style="margin-bottom:8px">Material</label><div class="chips" id="qmat">
+          <label><input type="radio" name="material" value="Não sei, me indiquem" checked>Não sei, me indiquem</label><label><input type="radio" name="material" value="PLA">PLA</label><label><input type="radio" name="material" value="PETG">PETG</label><label><input type="radio" name="material" value="ABS/ASA">ABS/ASA</label><label><input type="radio" name="material" value="TPU (flexível)">TPU (flexível)</label></div></div>
+        <div><label style="margin-bottom:8px"><span>A peça precisa <small>(marque o que valer)</small></span></label><div class="chips">
+          <label><input type="checkbox" name="req" value="aguentar força ou peso">aguentar força ou peso</label><label><input type="checkbox" name="req" value="ficar no sol ou no calor">ficar no sol ou no calor</label><label><input type="checkbox" name="req" value="ter contato com água">ter contato com água</label><label><input type="checkbox" name="req" value="encaixar em outra peça">encaixar em outra peça</label><label><input type="checkbox" name="req" value="ter bom acabamento (decoração)">ter bom acabamento</label><label><input type="checkbox" name="req" value="ser pintada">ser pintada</label></div></div>
+        <div class="two">
+          <label><span>Cor <small>(opcional)</small></span><input name="cor" placeholder="Ex.: preto fosco"></label>
+          <label>Quantidade<input name="qtd" type="number" min="1" value="1" inputmode="numeric"></label>
+        </div>
+        <button class="btn dark" type="submit" id="qsend">Enviar para orçamento</button>
+        <p class="qmsg" id="qmsg" role="status" aria-live="polite"></p>
+        <p class="note" style="margin:0">Seus arquivos são usados só para o orçamento.</p>
+      </form>
+    </div>
+  </div></section>
+  </main>
+
+<footer><div class="wrap">
+  <a href="/"><img src="/marca/KM3D-noite.svg" alt="K&amp;M 3D" width="150" height="25" loading="lazy"></a>
+  <span>Impressão 3D sob encomenda · Daniel Mangoni</span>
+  <a href="https://wa.me/5551997784222?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20K%26M%203D." target="_blank" rel="noopener">(51) 99778-4222 ↗</a>
+</div></footer>
+
+<script>
+{
+// Orçamento: com QUOTE_URL (Apps Script do Google Drive) os arquivos sobem pelo site;
+// sem ela, o formulário abre o WhatsApp com os detalhes e o cliente anexa os arquivos lá.
+const QUOTE_URL = 'https://script.google.com/macros/s/AKfycbwAg9XChz38Ig6iCmlTn8e7JUOG2YnuVj-vx8JhDcVz2PeZLtItXzzLhqOLsZF9ECxHrg/exec';
+const WHATS_Q = '5551997784222', MAX = 25*1024*1024;
+const f=document.getElementById('qf'), inp=document.getElementById('qfiles'), drop=document.getElementById('drop'), list=document.getElementById('qlist'), msgEl=document.getElementById('qmsg'), btn=document.getElementById('qsend');
+let files=[];
+const kb=n=>n>1048576?(n/1048576).toFixed(1)+' MB':Math.max(1,Math.round(n/1024))+' KB';
+const draw=()=>{list.innerHTML=files.map((x,i)=>`<li><span>${x.name.replace(/</g,'&lt;')} · ${kb(x.size)}</span><button type="button" data-i="${i}" aria-label="Remover ${x.name.replace(/"/g,'')}">✕</button></li>`).join('')};
+const add=l=>{for(const x of l) if(!files.some(y=>y.name===x.name&&y.size===x.size)) files.push(x); draw(); const t=files.reduce((a,x)=>a+x.size,0); say(t>MAX?`Os arquivos somam ${kb(t)}. O limite é 25 MB: mande os maiores por link (Drive, WeTransfer) ou pelo WhatsApp.`:'', t>MAX)};
+const say=(t,err)=>{msgEl.textContent=t; msgEl.className='qmsg'+(t?(err?' err':' ok'):'')};
+inp.onchange=()=>{add(inp.files); inp.value=''};
+list.onclick=e=>{const i=e.target.dataset.i; if(i!=null){files.splice(+i,1); draw(); say('')}};
+for(const ev of ['dragenter','dragover']) drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.add('on')});
+for(const ev of ['dragleave','drop']) drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.remove('on')});
+drop.addEventListener('drop',e=>add(e.dataTransfer.files));
+const b64=x=>new Promise((ok,no)=>{const r=new FileReader(); r.onload=()=>ok(String(r.result).split(',')[1]); r.onerror=no; r.readAsDataURL(x)});
+f.onsubmit=async e=>{
+  e.preventDefault(); const d=new FormData(f);
+  const v={nome:(d.get('nome')||'').trim(), whats:(d.get('whats')||'').trim(), link:(d.get('link')||'').trim(), desc:(d.get('desc')||'').trim(), material:d.get('material'), req:d.getAll('req'), cor:(d.get('cor')||'').trim(), qtd:d.get('qtd')||'1'};
+  if(!v.nome||!v.whats){say('Preencha seu nome e WhatsApp para a gente responder.',true);return}
+  if(!v.desc&&!v.link&&!files.length){say('Mande um arquivo, um link ou descreva o projeto.',true);return}
+  const txt=[`Olá! Quero um orçamento de impressão 3D.`,`Nome: ${v.nome}`,`WhatsApp: ${v.whats}`,v.link&&`Link: ${v.link}`,v.desc&&`Projeto: ${v.desc}`,`Material: ${v.material}`,v.req.length&&`Precisa: ${v.req.join(', ')}`,v.cor&&`Cor: ${v.cor}`,`Quantidade: ${v.qtd}`,files.length&&`Arquivos: ${files.map(x=>x.name).join(', ')}`].filter(Boolean).join('\n');
+  const total=files.reduce((a,x)=>a+x.size,0);
+  if(!QUOTE_URL||total>MAX){
+    window.open(`https://wa.me/${WHATS_Q}?text=${encodeURIComponent(txt+(files.length?'\n(Vou anexar os arquivos aqui na conversa.)':''))}`,'_blank','noopener');
+    say(files.length?'Abrimos o WhatsApp com os detalhes. Anexe os arquivos na conversa e envie.':'Abrimos o WhatsApp com os detalhes. É só enviar a mensagem.');
+    return;
+  }
+  btn.disabled=true; say('Enviando...');
+  try{
+    const arquivos=[]; for(const x of files) arquivos.push({nome:x.name,tipo:x.type||'application/octet-stream',dados:await b64(x)});
+    const r=await fetch(QUOTE_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({...v,req:v.req.join(', '),arquivos,texto:txt})});
+    const j=await r.json(); if(!j.ok) throw new Error(j.erro||'falha');
+    f.reset(); files=[]; draw(); say('Recebemos seu projeto! Vamos responder pelo WhatsApp em breve.');
+  }catch(err){ say('Não conseguimos enviar agora. Tente de novo ou mande pelo WhatsApp.',true) }
+  btn.disabled=false;
+};
+}
+</script>
+</body>
+</html>
