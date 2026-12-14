@@ -13,5 +13,5 @@ export const CURSOS = [
 ];
 // Avaliação por foto (Cloudflare Worker em /worker). Vazio = botão "Avaliar minha peça" escondido.
 // Depois de publicar o Worker, cole aqui o endereço dele, ex.: "https://km3d-avaliador.SEU-USUARIO.workers.dev".
-export const AVALIADOR = "";
+export const AVALIADOR = "https://km3d-avaliador.daniel-mangoni.workers.dev";
 export const SDK = "https://www.gstatic.com/firebasejs/13.5.0";

@@ -1,4 +1,5 @@
 # Avaliador de fotos dos cursos (Cloudflare Workers, plano grátis).
+# Endereço: https://km3d-avaliador.daniel-mangoni.workers.dev/avaliar
 name = "km3d-avaliador"
 main = "src/index.js"
 compatibility_date = "2026-12-01"
