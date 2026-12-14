@@ -41,6 +41,12 @@ table{border-collapse:collapse;width:100%;font-size:14px}td,th{border-bottom:1px
   <table><thead><tr><th>Nome</th><th>E-mail</th><th>Cadastro</th><th>Último acesso</th></tr></thead><tbody id="tb"></tbody></table>
 </section>
 
+<section id="s-aval" hidden>
+  <h2>Avaliações por foto <span id="na"></span></h2>
+  <p class="m">As 100 mais recentes. A foto não fica guardada; aqui aparece só o texto da análise.</p>
+  <table><thead><tr><th>Quando</th><th>Aluno</th><th>Aula</th><th>Resultado</th><th>Resumo</th></tr></thead><tbody id="tba"></tbody></table>
+</section>
+
 <button class="alt" id="b-sair" hidden>Sair</button>
 </main>
 
@@ -81,6 +87,16 @@ A.onAuthStateChanged(auth, async u => {
     alunos = q.docs.map(d => d.data()).sort((a, b) => (b.criado?.seconds || 0) - (a.criado?.seconds || 0));
     $('n').textContent = `(${alunos.length})`;
     $('tb').replaceChildren(...alunos.map(a => { const tr = document.createElement('tr'); for (const v of [a.nome, a.email, dt(a.criado), dt(a.ultimo)]) { const td = document.createElement('td'); td.textContent = v || ''; tr.append(td); } return tr; }));
+    try {
+      const qa = await F.getDocs(F.query(F.collection(db, 'avaliacoes'), F.orderBy('quando', 'desc'), F.limit(100)));
+      $('na').textContent = `(${qa.size})`;
+      $('s-aval').hidden = qa.size === 0;
+      const NOMES = { passou: 'Passou', quase: 'Quase', refazer: 'Refazer', foto_ruim: 'Foto ruim' };
+      $('tba').replaceChildren(...qa.docs.map(d => { const a = d.data(); const tr = document.createElement('tr');
+        for (const v of [dt(a.quando), a.email, `${a.curso} / ${a.aula}`, `${NOMES[a.resultado] || a.resultado}${a.resultado === 'foto_ruim' ? '' : ' ' + a.nota + '/10'}`, a.resumo]) { const td = document.createElement('td'); td.textContent = v || ''; tr.append(td); }
+        tr.title = [...(a.erros || []).map(x => '✗ ' + x.problema + ' → ' + x.ajuste), ...(a.acertos || []).map(x => '✓ ' + x)].join('\n');
+        return tr; }));
+    } catch (e) { console.warn('avaliações', e); }
   } catch (e) {
     $('st').textContent = `Conectado como ${u.email}, mas sem permissão de administrador (confira o e-mail nas regras do Firestore).`;
     $('s-alunos').hidden = true;

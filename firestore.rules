@@ -21,5 +21,15 @@ service cloud.firestore {
         && request.resource.data.keys().hasOnly(['email', 'nome', 'criado', 'ultimo'])
         && request.resource.data.email == request.auth.token.email;
     }
+
+    // Avaliações por foto: o aluno grava e lê só as dele; o admin lê todas. Ninguém altera depois.
+    match /avaliacoes/{id} {
+      allow read: if admin() || (logado() && resource.data.uid == request.auth.uid);
+      allow create: if logado() && request.resource.data.uid == request.auth.uid
+        && request.resource.data.email == request.auth.token.email
+        && request.resource.data.keys().hasOnly(['uid', 'email', 'curso', 'aula', 'resultado', 'nota', 'resumo',
+             'acertos', 'erros', 'proximo_passo', 'confianca', 'comentario', 'quando'])
+        && request.resource.data.quando == request.time;
+    }
   }
 }

@@ -1,0 +1,45 @@
+# Publica o avaliador de fotos (pasta worker/) na Cloudflare quando ele muda na main.
+# Precisa de 3 segredos no GitHub (Settings > Secrets and variables > Actions):
+#   CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID e ANTHROPIC_API_KEY.
+name: Publicar avaliador de fotos
+on:
+  push:
+    branches: [main]
+    paths: ['worker/**', '.github/workflows/avaliador.yml']
+  workflow_dispatch:
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    steps:
+      # Sem os segredos ainda (contas não criadas), só avisa e termina sem erro.
+      - id: seg
+        env: { T: '${{ secrets.CLOUDFLARE_API_TOKEN }}', K: '${{ secrets.ANTHROPIC_API_KEY }}' }
+        run: if [ -n "$T" ] && [ -n "$K" ]; then echo "ok=1" >> "$GITHUB_OUTPUT"; else echo "::notice::Faltam os segredos; o avaliador não foi publicado."; fi
+      - if: steps.seg.outputs.ok == '1'
+        uses: actions/checkout@v4
+      - if: steps.seg.outputs.ok == '1'
+        uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - if: steps.seg.outputs.ok == '1'
+        run: npm ci
+        working-directory: worker
+      # Publica e manda o resultado (endereço ou erro) para as anotações do job, que aparecem no PR.
+      - if: steps.seg.outputs.ok == '1'
+        working-directory: worker
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          WRANGLER_SEND_METRICS: 'false'
+        run: |
+          set -o pipefail
+          if ! npx wrangler deploy 2>&1 | tee /tmp/deploy.log; then
+            grep -iE 'error|✘|code:' /tmp/deploy.log | head -8 | while read -r l; do echo "::error::$l"; done
+            exit 1
+          fi
+          url=$(grep -oE 'https://[a-z0-9.-]+\.workers\.dev' /tmp/deploy.log | head -1)
+          echo "::notice::Avaliador publicado em $url"
+          if ! printf '%s' "$ANTHROPIC_API_KEY" | npx wrangler secret put ANTHROPIC_API_KEY 2>&1 | tee /tmp/secret.log; then
+            grep -iE 'error|✘' /tmp/secret.log | head -5 | while read -r l; do echo "::error::$l"; done
+            exit 1
+          fi

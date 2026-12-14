@@ -1,0 +1,23 @@
+# Avaliador de fotos dos cursos (Cloudflare Workers, plano grátis).
+# Endereço: https://km3d-avaliador.daniel-mangoni.workers.dev/avaliar
+name = "km3d-avaliador"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+compatibility_flags = ["nodejs_compat"]
+
+[vars]
+FIREBASE_PROJETO = "km3d-curso"
+ORIGENS = "https://km3d.com.br,https://www.km3d.com.br"
+MODELO = "claude-sonnet-5-5"
+LIMITE_POR_AULA = "3"     # envios por aluno em cada aula
+LIMITE_POR_DIA = "10"     # envios por aluno por dia
+LIMITE_POR_MES = "300"    # teto geral do site por mês (todos os alunos)
+# A chave da IA NÃO fica aqui: é um segredo (ANTHROPIC_API_KEY), posto pelo GitHub Actions.
+
+[[durable_objects.bindings]]
+name = "LIMITES"
+class_name = "Limites"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Limites"]
