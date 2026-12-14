@@ -350,7 +350,7 @@ render();
 {
 // Orçamento: com QUOTE_URL (Apps Script do Google Drive) os arquivos sobem pelo site;
 // sem ela, o formulário abre o WhatsApp com os detalhes e o cliente anexa os arquivos lá.
-const QUOTE_URL = '';
+const QUOTE_URL = 'https://script.google.com/macros/s/AKfycbwAg9XChz38Ig6iCmlTn8e7JUOG2YnuVj-vx8JhDcVz2PeZLtItXzzLhqOLsZF9ECxHrg/exec';
 const WHATS_Q = '5551997784222', MAX = 25*1024*1024;
 const f=document.getElementById('qf'), inp=document.getElementById('qfiles'), drop=document.getElementById('drop'), list=document.getElementById('qlist'), msgEl=document.getElementById('qmsg'), btn=document.getElementById('qsend');
 let files=[];
