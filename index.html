@@ -82,6 +82,30 @@ section h2{font-size:clamp(33px,3vw,46px)}
 .mosaic figure{margin:0}
 .mosaic img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:23px;background:#e1e7fa}
 .mosaic figcaption{margin-top:14px;font-size:15px;color:var(--mute)}.mosaic figcaption b{display:block;color:var(--ink);font-size:19px;letter-spacing:-.02em;margin-bottom:2px}
+.mosaic .abre{position:relative;display:block;width:100%;padding:0;border:0;background:none;border-radius:23px;cursor:zoom-in;overflow:hidden}
+.mosaic .abre img{transition:transform .35s}.mosaic .abre:hover img{transform:scale(1.03)}
+.mosaic .qtd{position:absolute;left:12px;top:12px;background:rgba(16,28,71,.82);color:#fff;border-radius:30px;font:600 13px 'Segoe UI',Arial,sans-serif;padding:6px 13px}
+.galeria{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#0b1433;color:#fff;overflow:hidden}
+.galeria[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto auto}
+.galeria .topo{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 12px 12px 20px}
+.galeria h3{font-size:20px}.galeria .conta{color:#c9d5ee;font-size:14px;letter-spacing:0;font-weight:400;margin-left:10px;white-space:nowrap}
+.galeria button{font-family:inherit;cursor:pointer}.galeria button:focus-visible{outline:3px solid var(--mint);outline-offset:2px}
+.galeria .fechar,.galeria .seta{display:grid;place-items:center;flex:none;width:48px;height:48px;border-radius:50%;border:1px solid #ffffff3d;background:#101c47d9;color:#fff}
+.galeria .fechar svg,.galeria .seta svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.galeria .meio{position:relative;min-height:0}
+.galeria .trilho{display:flex;height:100%;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none}.galeria .trilho::-webkit-scrollbar{display:none}
+.galeria .trilho div{flex:0 0 100%;height:100%;scroll-snap-align:center;scroll-snap-stop:always;display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr);place-items:center;padding:0 8px}
+.galeria .trilho img{display:block;max-width:100%;max-height:100%;width:auto;height:auto;border-radius:12px}
+.galeria .seta{position:absolute;top:50%;margin-top:-24px}.galeria .ant{left:18px}.galeria .prox{right:18px}.galeria .seta:disabled{opacity:.3;cursor:default}
+.galeria .leg{margin:0;padding:12px 20px 4px;text-align:center;color:#dfe7fb;font-size:15px;min-height:39px}
+.galeria .minis{display:flex;gap:8px;overflow-x:auto;padding:8px 16px calc(14px + env(safe-area-inset-bottom));scrollbar-width:none}
+.galeria .leg:has(+.minis[hidden]){padding-bottom:calc(24px + env(safe-area-inset-bottom))}
+.galeria .minis::before,.galeria .minis::after{content:"";margin:auto}
+.galeria .minis button{flex:none;width:52px;height:65px;padding:0;border:2px solid transparent;border-radius:10px;overflow:hidden;background:#1a2a60;opacity:.6}
+.galeria .minis button[aria-current=true]{border-color:var(--mint);opacity:1}
+.galeria .minis img{display:block;width:100%;height:100%;object-fit:cover}
+@media(max-width:740px){.galeria .seta{display:none}.galeria h3{font-size:17px}}
+@media(prefers-reduced-motion:reduce){.mosaic .abre img{transition:none}.mosaic .abre:hover img{transform:none}}
 .course{display:flex;align-items:center;justify-content:space-between;gap:30px;border-radius:25px;background:linear-gradient(115deg,#d6d8ff,#bcf8f3);padding:50px;margin-bottom:62px}
 .course b{font-size:13px;letter-spacing:.12em}
 .course h2{margin:14px 0;font-size:36px}
@@ -149,21 +173,21 @@ M429 870H523C539 870 539 846 523 846H426C411 846 410 861 421 866Z M431 911H405C3
 
   <section id="impressoes"><div class="wrap">
     <div class="head"><h2>Impressões reais</h2>
-    <p>Peças que já saíram da nossa impressora. Fotos de verdade das peças, só com ajuste de luz e o fundo limpo ou desfocado.</p></div>
+    <p>Peças que já saíram da nossa impressora. Fotos de verdade das peças, só com ajuste de luz e o fundo limpo ou desfocado. Clique em um projeto para ampliar e ver mais.</p></div>
     <div class="mosaic">
-      <figure><img src="fotos/imp-lobos-comparacao-800.jpg?v=2" alt="Conjunto de três lobos impresso em 3D e pintado à mão, com um lobo uivando sobre a rocha, um adulto e um filhote deitados; no canto, os mesmos lobos em branco, antes da pintura" width="1000" height="1250" loading="lazy"><figcaption><b>Lobos, antes e depois</b>Saíram da impressora em PLA branco e foram pintados à mão, sobre um cenário de rocha único para os três.</figcaption></figure>
-      <figure><img src="fotos/imp-pacoca-comparacao-800.jpg" alt="Em cima, a Paçoca, cachorrinha shih tzu de laços rosa; embaixo, a miniatura dela impressa em 3D e pintada à mão" width="800" height="1000" loading="lazy"><figcaption><b>Paçoca, a shih tzu</b>Miniatura criada a partir de fotos dela, impressa em PLA bege e pintada à mão.</figcaption></figure>
-      <figure><img src="fotos/imp-rei-thror-trono-800.jpg?v=3" alt="Estátua do rei anão Thrór no trono, impressa em PLA cinza" width="1000" height="1250" loading="lazy"><figcaption><b>Rei Thrór no trono</b>Estátua em PLA cinza, com detalhe fino na barba e no trono.</figcaption></figure>
-      <figure><img src="fotos/imp-gandalf-sentado-800.jpg?v=3" alt="Gandalf sentado, impresso em PLA efeito mármore" width="1000" height="1250" loading="lazy"><figcaption><b>Gandalf sentado</b>Feito para a beirada da estante, em PLA efeito mármore.</figcaption></figure>
-      <figure><img src="fotos/imp-argonath-comparacao-800.jpg" alt="O mesmo rei do Argonath lado a lado: à esquerda, em PLA cinza natural; à direita, pintado à mão, com a pedra envelhecida e a água azul" width="1000" height="1250" loading="lazy"><figcaption><b>Argonath, natural e pintado</b>Um dos reis de O Senhor dos Anéis, como sai da impressora e depois da pintura à mão.</figcaption></figure>
-      <figure><img src="fotos/imp-argonath-livros-800.jpg?v=3" alt="Argonath segurando o box de O Senhor dos Anéis" width="1000" height="1250" loading="lazy"><figcaption><b>Argonath com os livros</b>Funciona como aparador e segura o box de O Senhor dos Anéis.</figcaption></figure>
-      <figure><img src="fotos/imp-predador-800.jpg?v=3" alt="Diorama do Predador ao lado de uma parede de pedra, impresso em PLA cinza" width="1000" height="1250" loading="lazy"><figcaption><b>Predador</b>Diorama em PLA cinza, com o caçador junto a uma parede de pedra.</figcaption></figure>
-      <figure><img src="fotos/imp-capivaras-tampa-800.jpg?v=3" alt="Jogo Capybaras Adventures fechado, com a tampa verde e as capivaras em relevo" width="1000" height="1250" loading="lazy"><figcaption><b>Jogo das capivaras fechado</b>A tampa traz o nome do jogo e as capivaras em relevo.</figcaption></figure>
-      <figure><img src="fotos/imp-capivaras-tabuleiro-800.jpg?v=3" alt="Tabuleiro redondo do jogo Capybaras Adventures com as capivaras e o dado" width="1000" height="1250" loading="lazy"><figcaption><b>Jogo das capivaras aberto</b>Tabuleiro, peças de capivara e dado, tudo impresso.</figcaption></figure>
-      <figure><img src="fotos/imp-capivaras-detalhe-800.jpg?v=3" alt="Detalhe do tabuleiro do jogo das capivaras com as peças nos buracos" width="1000" height="1250" loading="lazy"><figcaption><b>Capivaras de perto</b>As capivaras encaixam nos buracos do tabuleiro.</figcaption></figure>
-      <figure><img src="fotos/imp-esqueletos-barco-800.jpg?v=3" alt="Vara com esqueletos articulados sobre uma base em forma de barco pirata" width="1000" height="1250" loading="lazy"><figcaption><b>Esqueletos no barco pirata</b>Vara giratória com esqueletos articulados, na base de barco que desenhamos aqui.</figcaption></figure>
-      <figure><img src="fotos/imp-dragao-articulado-800.jpg?v=3" alt="Filhote de dragão articulado em tons de lilás" width="1000" height="1250" loading="lazy"><figcaption><b>Dragão articulado</b>Filhote com asas e cauda que se mexem, em tons de lilás.</figcaption></figure>
-      <figure><img src="fotos/imp-spinner-batman-800.jpg?v=3" alt="Dois spinners do Batman com rolamento impresso" width="1000" height="1250" loading="lazy"><figcaption><b>Spinner do Batman</b>Gira num rolamento impresso na própria peça.</figcaption></figure>
+      <figure data-g="lobos"><img src="fotos/imp-lobos-comparacao-800.jpg?v=2" alt="Conjunto de três lobos impresso em 3D e pintado à mão, com um lobo uivando sobre a rocha, um adulto e um filhote deitados; no canto, os mesmos lobos em branco, antes da pintura" width="1000" height="1250" loading="lazy"><figcaption><b>Lobos, antes e depois</b>Saíram da impressora em PLA branco e foram pintados à mão, sobre um cenário de rocha único para os três.</figcaption></figure>
+      <figure data-g="pacoca"><img src="fotos/imp-pacoca-comparacao-800.jpg?v=2" alt="Em cima, a Paçoca, cachorrinha shih tzu de laços rosa; embaixo, a miniatura dela impressa em 3D e pintada à mão" width="1000" height="1250" loading="lazy"><figcaption><b>Paçoca, a shih tzu</b>Miniatura criada a partir de fotos dela, impressa em PLA bege e pintada à mão.</figcaption></figure>
+      <figure data-g="thror"><img src="fotos/imp-rei-thror-trono-800.jpg?v=3" alt="Estátua do rei anão Thrór no trono, impressa em PLA cinza" width="1000" height="1250" loading="lazy"><figcaption><b>Rei Thrór no trono</b>Estátua em PLA cinza, com detalhe fino na barba e no trono.</figcaption></figure>
+      <figure data-g="gandalf"><img src="fotos/imp-gandalf-sentado-800.jpg?v=3" alt="Gandalf sentado, impresso em PLA efeito mármore" width="1000" height="1250" loading="lazy"><figcaption><b>Gandalf sentado</b>Feito para a beirada da estante, em PLA efeito mármore.</figcaption></figure>
+      <figure data-g="argonath"><img src="fotos/imp-argonath-comparacao-800.jpg" alt="O mesmo rei do Argonath lado a lado: à esquerda, em PLA cinza natural; à direita, pintado à mão, com a pedra envelhecida e a água azul" width="1000" height="1250" loading="lazy"><figcaption><b>Argonath, natural e pintado</b>Um dos reis de O Senhor dos Anéis, como sai da impressora e depois da pintura à mão.</figcaption></figure>
+      <figure data-g="argonath" data-i="6"><img src="fotos/imp-argonath-livros-800.jpg?v=3" alt="Argonath segurando o box de O Senhor dos Anéis" width="1000" height="1250" loading="lazy"><figcaption><b>Argonath com os livros</b>Funciona como aparador e segura o box de O Senhor dos Anéis.</figcaption></figure>
+      <figure data-g="predador"><img src="fotos/imp-predador-800.jpg?v=3" alt="Diorama do Predador ao lado de uma parede de pedra, impresso em PLA cinza" width="1000" height="1250" loading="lazy"><figcaption><b>Predador</b>Diorama em PLA cinza, com o caçador junto a uma parede de pedra.</figcaption></figure>
+      <figure data-g="capivaras"><img src="fotos/imp-capivaras-tampa-800.jpg?v=3" alt="Jogo Capybaras Adventures fechado, com a tampa verde e as capivaras em relevo" width="1000" height="1250" loading="lazy"><figcaption><b>Jogo das capivaras fechado</b>A tampa traz o nome do jogo e as capivaras em relevo.</figcaption></figure>
+      <figure data-g="capivaras" data-i="1"><img src="fotos/imp-capivaras-tabuleiro-800.jpg?v=3" alt="Tabuleiro redondo do jogo Capybaras Adventures com as capivaras e o dado" width="1000" height="1250" loading="lazy"><figcaption><b>Jogo das capivaras aberto</b>Tabuleiro, peças de capivara e dado, tudo impresso.</figcaption></figure>
+      <figure data-g="capivaras" data-i="2"><img src="fotos/imp-capivaras-detalhe-800.jpg?v=3" alt="Detalhe do tabuleiro do jogo das capivaras com as peças nos buracos" width="1000" height="1250" loading="lazy"><figcaption><b>Capivaras de perto</b>As capivaras encaixam nos buracos do tabuleiro.</figcaption></figure>
+      <figure data-g="esqueletos"><img src="fotos/imp-esqueletos-barco-800.jpg?v=3" alt="Vara com esqueletos articulados sobre uma base em forma de barco pirata" width="1000" height="1250" loading="lazy"><figcaption><b>Esqueletos no barco pirata</b>Vara giratória com esqueletos articulados, na base de barco que desenhamos aqui.</figcaption></figure>
+      <figure data-g="dragao"><img src="fotos/imp-dragao-articulado-800.jpg?v=3" alt="Filhote de dragão articulado em tons de lilás" width="1000" height="1250" loading="lazy"><figcaption><b>Dragão articulado</b>Filhote com asas e cauda que se mexem, em tons de lilás.</figcaption></figure>
+      <figure data-g="batman"><img src="fotos/imp-spinner-batman-800.jpg?v=3" alt="Dois spinners do Batman com rolamento impresso" width="1000" height="1250" loading="lazy"><figcaption><b>Spinner do Batman</b>Gira num rolamento impresso na própria peça.</figcaption></figure>
     </div>
   </div></section>
 
@@ -197,6 +221,16 @@ M429 870H523C539 870 539 846 523 846H426C411 846 410 861 421 866Z M431 911H405C3
   <span>Impressão 3D sob encomenda · Daniel Mangoni</span>
   <a href="https://wa.me/5551997784222?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20K%26M%203D." target="_blank" rel="noopener"><span id="numtxt"></span> ↗</a>
 </div></footer>
+
+<dialog class="galeria" id="galeria" aria-labelledby="gal-t">
+  <div class="topo"><h3><span id="gal-t"></span><span class="conta" id="gal-c" aria-live="polite"></span></h3>
+    <button type="button" class="fechar" aria-label="Fechar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="meio"><div class="trilho"></div>
+    <button type="button" class="seta ant" aria-label="Foto anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <button type="button" class="seta prox" aria-label="Próxima foto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
+  <p class="leg" id="gal-l"></p>
+  <div class="minis"></div>
+</dialog>
 
 <div class="bar">
   <div class="info"><span id="bq">Nenhum item</span><b id="bt">R$ 0,00</b></div>
@@ -315,6 +349,66 @@ document.getElementById('frm').addEventListener('input',render);
 const d = WHATS.slice(2); document.getElementById('numtxt').textContent = d.length>=10 && /[1-9]/.test(d) ? `(${d.slice(0,2)}) ${d.slice(2,-4)}-${d.slice(-4)}` : '';
 try{const s=JSON.parse(localStorage.getItem('km3d-pedido')||'{}');for(const k in s) if(P.some(x=>x.id===k&&x.ativo===true)) q[k]=+s[k]||0}catch(e){}
 render();
+}
+</script>
+<script>
+{
+// ===== Galeria das impressões reais =====
+// Cada projeto: título e uma legenda por foto. A foto n fica em fotos/g/<projeto>-<n>.jpg e a miniatura em fotos/g/<projeto>-<n>-p.jpg
+// No HTML, <figure data-g="projeto" data-i="posição"> diz qual galeria o cartão abre e em que foto (0 é a primeira)
+const G = {
+  lobos:['Conjunto de lobos',['Antes e depois da pintura','Pintado à mão','De frente','De lado','Visto de cima','Os lobos em PLA branco, antes da pintura']],
+  pacoca:['Paçoca, a shih tzu',['A Paçoca de verdade e a miniatura dela','Como saiu da impressora, em PLA bege','Em PLA bege, de lado','Pintada à mão','Pintada, de perfil','Pintada, do outro lado']],
+  thror:['Rei Thrór no trono',['Estátua em PLA cinza','De frente','O trono inteiro']],
+  gandalf:['Gandalf sentado',['Em PLA efeito mármore, na beirada da estante','Visto de lado']],
+  argonath:['Argonath',['O mesmo rei, natural e pintado','Os dois reis pintados à mão','De frente','A água azul entre as bases','Visto de lado','Em PLA cinza, antes da pintura','Como aparador do box de O Senhor dos Anéis']],
+  predador:['Predador',['Diorama em PLA cinza','Visto de frente','O diorama inteiro']],
+  capivaras:['Jogo das capivaras',['Fechado, com a tampa','Aberto, com as peças e o dado','As capivaras encaixam nos buracos do tabuleiro']],
+  esqueletos:['Esqueletos no barco pirata',['Na base de barco que desenhamos aqui','Os esqueletos articulados presos ao timão']],
+  dragao:['Dragão articulado',['Asas e cauda que se mexem']],
+  batman:['Spinner do Batman',['Gira num rolamento impresso na própria peça','Recém-saídos da impressora']]
+};
+const dlg=document.getElementById('galeria'), $=s=>dlg.querySelector(s), tr=$('.trilho'), mi=$('.minis'), ant=$('.ant'), prox=$('.prox');
+const calmo=matchMedia('(prefers-reduced-motion: reduce)');
+let g='', at=0, naHist=false;
+const mostra=i=>{
+  at=i; const n=G[g][1].length;
+  [i,i+1,i-1].forEach(k=>{const im=tr.children[k]?.firstChild; if(im&&!im.src) im.src=im.dataset.src;});
+  document.getElementById('gal-c').textContent = n>1 ? `${i+1} de ${n}` : '';
+  document.getElementById('gal-l').textContent = G[g][1][i];
+  ant.disabled=i===0; prox.disabled=i===n-1;
+  [...mi.children].forEach((b,k)=>b.setAttribute('aria-current',k===i));
+  const b=mi.children[i]; if(b) mi.scrollLeft=b.offsetLeft-(mi.clientWidth-b.offsetWidth)/2;
+};
+const vai=(i,suave=true)=>{ i=Math.max(0,Math.min(G[g][1].length-1,i)); mostra(i); tr.scrollTo({left:i*tr.clientWidth,behavior:suave&&!calmo.matches?'smooth':'instant'}); };
+const abre=(nome,i)=>{
+  g=nome; const [t,l]=G[g], um=l.length<2;
+  document.getElementById('gal-t').textContent=t;
+  tr.innerHTML=l.map((c,k)=>`<div><img data-src="fotos/g/${g}-${k+1}.jpg" alt="${t}: ${c}"></div>`).join('');
+  mi.innerHTML=um?'':l.map((c,k)=>`<button type="button" aria-label="Foto ${k+1}: ${c}"><img src="fotos/g/${g}-${k+1}-p.jpg" alt=""></button>`).join('');
+  mi.hidden=ant.hidden=prox.hidden=um;
+  dlg.showModal(); document.documentElement.style.overflow='hidden';
+  history.pushState({galeria:1},''); naHist=true;
+  vai(i,false);
+};
+document.querySelectorAll('.mosaic figure[data-g]').forEach(f=>{
+  const im=f.querySelector('img'), n=G[f.dataset.g][1].length, b=document.createElement('button');
+  b.type='button'; b.className='abre'; b.setAttribute('aria-label',`Ampliar: ${im.alt}`);
+  im.replaceWith(b); b.append(im);
+  if(n>1) b.insertAdjacentHTML('beforeend',`<span class="qtd">${n} fotos</span>`);
+  b.onclick=()=>abre(f.dataset.g,+f.dataset.i||0);
+});
+// o rolar do dedo decide a foto atual; parado entre duas fotos não acontece por causa do scroll-snap
+let espera; tr.addEventListener('scroll',()=>{clearTimeout(espera);espera=setTimeout(()=>{const i=Math.round(tr.scrollLeft/tr.clientWidth);if(dlg.open&&i!==at&&tr.children[i])mostra(i)},90)},{passive:true});
+addEventListener('resize',()=>{if(dlg.open)vai(at,false)});
+ant.onclick=()=>vai(at-1); prox.onclick=()=>vai(at+1);
+mi.onclick=e=>{const b=e.target.closest('button'); if(b) vai([...mi.children].indexOf(b));};
+$('.fechar').onclick=()=>dlg.close();
+tr.onclick=e=>{if(e.target.tagName!=='IMG')dlg.close()};
+dlg.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();vai(at+1)}if(e.key==='ArrowLeft'){e.preventDefault();vai(at-1)}});
+// o botão voltar do celular fecha a galeria em vez de sair do site
+addEventListener('popstate',()=>{naHist=false;if(dlg.open)dlg.close()});
+dlg.addEventListener('close',()=>{document.documentElement.style.overflow='';tr.innerHTML='';if(naHist){naHist=false;history.back()}});
 }
 </script>
 </body>
